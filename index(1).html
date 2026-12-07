@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>微语 · 说点真话的地方</title>
+<meta name="description" content="微语是一个自建社交站点：发帖、关注、私信、通知，都在这里。">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDliZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzg1NmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0xNCAyNGMwLTUgNC05IDktOWgxOGM1IDAgOSA0IDkgOXY5YzAgNS00IDktOSA5aC05bC05IDd2LTdjLTUtMS05LTQuNS05LTl6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOTUiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzFkOWJmMCIvPgogIDxjaXJjbGUgY3g9IjMzIiBjeT0iMjguNSIgcj0iMi42IiBmaWxsPSIjMWQ5YmYwIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyOC41IiByPSIyLjYiIGZpbGw9IiMxZDliZjAiLz4KPC9zdmc+Cg==" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDliZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzg1NmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0xNCAyNGMwLTUgNC05IDktOWgxOGM1IDAgOSA0IDkgOXY5YzAgNS00IDktOSA5aC05bC05IDd2LTdjLTUtMS05LTQuNS05LTl6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOTUiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzFkOWJmMCIvPgogIDxjaXJjbGUgY3g9IjMzIiBjeT0iMjguNSIgcj0iMi42IiBmaWxsPSIjMWQ5YmYwIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyOC41IiByPSIyLjYiIGZpbGw9IiMxZDliZjAiLz4KPC9zdmc+Cg==">
+<style>
+/* ============================================================
+   微语 · 界面样式
+   布局尺寸对齐主流社交产品：左栏 275 / 中栏 600 / 右栏 350
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+:root{
+  --sidebar:275px;
+  --center:600px;
+  --right:350px;
+  --gutter:16px;
+  --radius:16px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --accent:#1d9bf0;
+  --accent-hover:#1a8cd8;
+  --accent-soft:rgba(29,155,240,.12);
+  --green:#00ba7c;--green-soft:rgba(0,186,124,.12);
+  --pink:#f91880;--pink-soft:rgba(249,24,128,.12);
+  --purple:#7856ff;--purple-soft:rgba(120,86,255,.12);
+}
+
+/* ---------------- 主题 ---------------- */
+[data-theme="dark"]{
+  --bg:#000;--bg-2:#16181c;--bg-3:#1e2023;--bg-hover:#080808;
+  --border:#2f3336;--border-soft:#1c1f23;
+  --text:#e7e9ea;--text-2:#71767b;--text-3:#536471;
+  --overlay:rgba(91,112,131,.4);
+  --card:#121417;--input:#202327;
+}
+[data-theme="dim"]{
+  --bg:#15202b;--bg-2:#1c2b3a;--bg-3:#223549;--bg-hover:#1a2733;
+  --border:#38444d;--border-soft:#253341;
+  --text:#f7f9f9;--text-2:#8b98a5;--text-3:#6e7b86;
+  --overlay:rgba(61,84,106,.5);
+  --card:#1a2733;--input:#223549;
+}
+[data-theme="light"]{
+  --bg:#fff;--bg-2:#f7f9f9;--bg-3:#eff3f4;--bg-hover:#f5f8fa;
+  --border:#eff3f4;--border-soft:#f0f2f4;
+  --text:#0f1419;--text-2:#536471;--text-3:#8b98a5;
+  --overlay:rgba(0,0,0,.4);
+  --card:#f7f9f9;--input:#eff3f4;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.35;
+  -webkit-font-smoothing:antialiased;
+}
+body.is-modal{overflow:hidden}
+
+/* ---------------- 启动态 ---------------- */
+.boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--text-2)}
+.boot-mark{width:44px;height:44px;border-radius:50%;
+  background:conic-gradient(from 0deg, transparent 0 25%, var(--accent) 25% 100%);
+  animation:spin 1s linear infinite;mask:radial-gradient(circle 24px at 50% 50%, transparent 21px, #000 22px);
+  -webkit-mask:radial-gradient(circle 24px at 50% 50%, transparent 21px, #000 22px)}
+.boot-line{font-size:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------------- 骨架 ---------------- */
+.skeleton{background:var(--bg-3);border-radius:8px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* ---------------- 三栏 ---------------- */
+.app-shell{display:flex;justify-content:center;min-height:100vh}
+.app-cols{display:flex;width:100%;max-width:calc(var(--sidebar) + var(--center) + var(--right));margin:0 auto}
+.col-main{
+  width:var(--sidebar);flex:0 0 var(--sidebar);
+  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
+  padding:0 8px;z-index:5;
+}
+.col-feed{
+  width:var(--center);flex:1 1 var(--center);max-width:var(--center);
+  border-left:1px solid var(--border);border-right:1px solid var(--border);
+  min-height:100vh;
+}
+.col-side{
+  width:var(--right);flex:0 0 var(--right);
+  padding:0 0 0 30px;
+}
+.col-side-inner{position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:24px;scrollbar-width:thin}
+
+.app-cols.is-wide .col-main{width:88px;flex-basis:88px}
+.app-cols.is-narrow .col-side{display:none}
+.app-cols.is-wide .app-cols__inner{}
+
+/* ---------------- 左栏 ---------------- */
+.brand{display:flex;align-items:center;gap:8px;padding:10px 12px;margin-top:2px;border-radius:999px}
+.brand:hover{background:var(--bg-2)}
+.brand img{width:32px;height:32px;flex:0 0 32px}
+.brand-word{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+
+.nav{margin-top:2px;flex:1;display:flex;flex-direction:column}
+.nav-item{
+  display:flex;align-items:center;gap:20px;
+  padding:11px 12px;border-radius:999px;margin:1px 0;
+  color:var(--text);transition:background .15s ease;
+}
+.nav-item:hover{background:var(--bg-2)}
+.nav-item.is-active{font-weight:700}
+.nav-ico{width:26px;height:26px;flex:0 0 26px;position:relative;display:flex;align-items:center;justify-content:center}
+.nav-ico svg{width:26px;height:26px}
+.nav-label{font-size:17px;white-space:nowrap}
+.nav-dot{position:absolute;top:-5px;right:-6px;min-width:18px;height:18px;padding:0 5px;
+  background:var(--accent);color:#fff;border-radius:999px;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.nav-item .avatar{display:none}
+.compose-btn{
+  margin:16px 0 8px;height:52px;border-radius:999px;background:var(--accent);color:#fff;
+  font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 1px rgba(0,0,0,.1);transition:background .15s ease;
+}
+.compose-btn:hover{background:var(--accent-hover)}
+.compose-btn .icon-plus{display:none}
+
+.me-card{
+  margin:12px 0 16px;display:flex;align-items:center;gap:10px;
+  padding:10px;border-radius:999px;cursor:pointer;
+}
+.me-card:hover{background:var(--bg-2)}
+.me-card .me-name{font-size:15px;font-weight:700;line-height:1.2}
+.me-card .me-handle{font-size:13px;color:var(--text-2);line-height:1.3}
+.me-more{margin-left:auto;color:var(--text-2)}
+
+/* ---------------- 头像 ---------------- */
+.avatar{
+  width:40px;height:40px;border-radius:50%;flex:0 0 auto;overflow:hidden;
+  background:var(--bg-3);display:block;
+}
+.avatar.sm{width:32px;height:32px}
+.avatar.lg{width:80px;height:80px}
+.avatar.xl{width:120px;height:120px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar-text{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;
+  width:100%;height:100%}
+
+/* ---------------- 中栏头部 ---------------- */
+.feed-head{
+  position:sticky;top:0;z-index:4;
+  background:color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.feed-head-row{display:flex;align-items:flex-start;gap:24px;padding:10px 16px 12px;min-height:60px}
+.feed-title{font-size:19px;font-weight:800;line-height:1.3}
+.feed-title-row{display:flex;align-items:center;gap:8px}
+.head-brand{display:none}
+.feed-sub{font-size:13px;color:var(--text-2);font-weight:400;line-height:1.35;margin-top:3px}
+.back-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-left:-8px}
+.back-btn:hover{background:var(--bg-2)}
+.back-btn svg{width:20px;height:20px}
+.head-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.icon-btn:hover{background:var(--bg-2)}
+.icon-btn svg{width:20px;height:20px}
+
+/* 标签页 */
+.tabs{display:flex;border-bottom:1px solid var(--border)}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;height:48px;position:relative;
+  font-size:15px;color:var(--text-2);font-weight:500}
+.tab:hover{background:var(--bg-hover);color:var(--text)}
+.tab.is-active{color:var(--text);font-weight:700}
+.tab.is-active::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;height:3px;border-radius:2px;background:var(--accent)}
+.tab .tab-count{margin-left:6px;color:var(--text-3);font-weight:400;font-size:13px}
+
+/* ---------------- 发帖框 ---------------- */
+.composer{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.composer-main{flex:1;min-width:0}
+.composer textarea{
+  width:100%;background:transparent;border:0;resize:none;outline:none;
+  font-size:19px;line-height:1.4;padding:10px 0;min-height:52px;color:var(--text);
+}
+.composer textarea::placeholder{color:var(--text-2)}
+.composer-img{position:relative;margin-top:8px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.composer-img img{width:100%;max-height:420px;object-fit:cover}
+.composer-tools{display:flex;align-items:center;gap:2px;margin-top:8px;
+  padding-top:10px;border-top:1px solid var(--border-soft)}
+.tool-btn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.tool-btn:hover{background:var(--accent-soft)}
+.tool-btn svg{width:20px;height:20px}
+.composer-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.progress{width:22px;height:22px;border-radius:50%;position:relative;
+  background:conic-gradient(var(--accent) var(--p,0%), transparent 0)}
+.progress::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--bg)}
+.progress-num{font-size:12px;color:var(--text-2);min-width:18px;text-align:right}
+.progress.warn{background:conic-gradient(#ffd400 var(--p,0%), transparent 0)}
+.progress.danger{background:conic-gradient(#f4212e var(--p,0%), transparent 0)}
+.btn-primary{
+  padding:0 16px;height:36px;border-radius:999px;background:var(--accent);color:#fff;
+  font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;
+}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:disabled{opacity:.5;cursor:default}
+.btn-ghost{
+  padding:0 16px;height:36px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);
+  font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;background:transparent;
+}
+.btn-ghost:hover{background:var(--accent-soft)}
+.btn-ghost.is-done{color:var(--text-2);border-color:var(--border)}
+
+/* ---------------- 帖子卡片 ---------------- */
+.post{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .12s ease;position:relative}
+.post:hover{background:var(--bg-hover)}
+.post.reply{margin-left:0;padding-left:56px;position:relative}
+.post-main{flex:1;min-width:0}
+.post-head{display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.3;flex-wrap:nowrap;overflow:hidden}
+.post-name{font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.post-name:hover{text-decoration:underline}
+.verified{width:18px;height:18px;flex:0 0 18px;color:var(--accent)}
+.post-meta{color:var(--text-2);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--text-2);flex:0 0 3px}
+.post-body{margin-top:2px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.post-body a{color:var(--accent)}
+.post-body .tag{color:var(--accent)}
+.post-media{margin-top:10px;border-radius:16px;overflow:hidden;border:1px solid var(--border)}
+.post-media img{width:100%;max-height:520px;object-fit:cover}
+.post-quote{margin-top:10px;border:1px solid var(--border);border-radius:16px;padding:12px;display:flex;gap:10px}
+.post-quote .q-body{font-size:14px;color:var(--text-2);line-height:1.4}
+.post-actions{display:flex;align-items:center;margin-top:10px;margin-left:-8px;max-width:425px}
+.act{display:flex;align-items:center;gap:2px;flex:1;color:var(--text-2);font-size:13px}
+.act-ico{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.act-ico svg{width:18px;height:18px}
+.act:hover{color:var(--accent)}
+.act--like:hover,.act--like.is-on{color:var(--pink)}
+.act--like.is-on .act-ico{color:var(--pink)}
+.act--like:hover .act-ico{background:var(--pink-soft)}
+.act--reply:hover .act-ico{background:var(--accent-soft)}
+.act--repost:hover,.act--repost.is-on{color:var(--green)}
+.act--repost.is-on .act-ico{color:var(--green)}
+.act--repost:hover .act-ico{background:var(--green-soft)}
+.act--share:hover .act-ico{background:var(--accent-soft)}
+.act-num{min-width:20px}
+.act--end{flex:0 0 auto;margin-left:auto;display:flex;align-items:center}
+.act--end .act-ico:hover{background:var(--green-soft);color:var(--green)}
+.act.is-bookmarked .act-ico{color:var(--accent)}
+.post-store{display:flex;align-items:center;gap:6px;margin:0 0 8px -8px;padding-bottom:8px;
+  border-bottom:1px dashed var(--border);font-size:13px;color:var(--text-2)}
+.post-store .chip{display:inline-flex;align-items:center;gap:5px}
+
+/* 富文本里的链接 */
+.linklike{color:var(--accent)}
+
+/* ---------------- 右侧栏 ---------------- */
+.search-box{position:sticky;top:0;z-index:3;padding:6px 0 10px;background:var(--bg)}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg-2);border:1px solid transparent;
+  border-radius:999px;padding:0 14px;height:44px}
+.search:focus-within{background:var(--bg);border-color:var(--accent)}
+.search svg{width:18px;height:18px;color:var(--text-2);flex:0 0 18px}
+.search input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:15px;color:var(--text);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--text-2)}
+.search input::-webkit-search-cancel-button{display:none}
+
+.panel{background:var(--card);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.panel-title{padding:12px 16px 4px;font-size:19px;font-weight:800}
+.panel-row{display:flex;gap:10px;padding:12px 16px;cursor:pointer;transition:background .12s}
+.panel-row:hover{background:var(--bg-2)}
+.panel-row .pr-main{min-width:0;flex:1}
+.panel-row .pr-label{font-size:13px;color:var(--text-2);line-height:1.3}
+.panel-row .pr-title{font-size:15px;font-weight:700;line-height:1.35;margin-top:2px}
+.panel-row .pr-count{font-size:13px;color:var(--text-2);margin-top:2px}
+.panel-more{display:block;padding:14px 16px;color:var(--accent);font-size:15px}
+.panel-more:hover{background:var(--bg-2)}
+
+.user-row{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.user-row:hover{background:var(--bg-2)}
+.user-row .ur-main{flex:1;min-width:0}
+.user-row .ur-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-row .ur-handle{font-size:13px;color:var(--text-2)}
+.follow-btn{height:32px;padding:0 16px;border-radius:999px;background:var(--text);color:var(--bg);
+  font-size:14px;font-weight:700;flex:0 0 auto}
+.follow-btn:hover{opacity:.85}
+.follow-btn.is-following{background:transparent;color:var(--text);border:1px solid var(--border)}
+.foot-links{padding:0 16px;color:var(--text-2);font-size:13px;line-height:1.8;display:flex;flex-wrap:wrap;gap:0 10px}
+
+/* ---------------- 登录 / 注册 ---------------- */
+.auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.auth-hero{display:flex;align-items:center;justify-content:center;padding:40px;position:relative;overflow:hidden}
+.auth-hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(29,155,240,.28),transparent 62%);filter:blur(10px)}
+.auth-hero-mark{position:relative;width:280px;height:280px;border-radius:40px;
+  background:var(--bg-3);display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);box-shadow:0 30px 80px rgba(29,155,240,.18)}
+.auth-hero-mark svg{width:150px;height:150px}
+.auth-form-col{display:flex;flex-direction:column;justify-content:center;padding:40px 48px;max-width:600px}
+.auth-logo{width:44px;height:44px;margin-bottom:28px}
+.auth-title{font-size:34px;font-weight:800;line-height:1.15;margin-bottom:10px;letter-spacing:-.02em}
+.auth-sub{color:var(--text-2);font-size:15px;margin-bottom:26px}
+.field{position:relative;margin-bottom:12px}
+.field input{
+  width:100%;height:58px;padding:20px 14px 8px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg-2);color:var(--text);font-size:16px;outline:none;transition:border-color .15s,background .15s;
+}
+.field input:focus{border-color:var(--accent);background:var(--bg)}
+.field label{position:absolute;left:14px;top:8px;font-size:12px;color:var(--text-2);pointer-events:none}
+.field .hint{position:absolute;right:12px;top:10px;font-size:12px;color:var(--text-2)}
+.auth-btn{width:100%;height:48px;border-radius:999px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;margin-top:8px}
+.auth-btn:hover{background:var(--accent-hover)}
+.auth-btn:disabled{opacity:.55}
+.auth-btn.alt{background:transparent;color:var(--text);border:1px solid var(--border)}
+.auth-btn.alt:hover{background:var(--bg-2)}
+.auth-switch{margin-top:22px;font-size:14px;color:var(--text-2);text-align:center}
+.auth-switch b{color:var(--accent);cursor:pointer}
+.auth-err{color:#f4212e;font-size:14px;margin-top:10px;min-height:18px}
+.auth-legal{margin-top:24px;font-size:12px;color:var(--text-3);line-height:1.7}
+.auth-legal a{color:var(--accent)}
+.demo-tip{margin-top:14px;font-size:13px;color:var(--text-2);background:var(--bg-2);border:1px solid var(--border);
+  border-radius:12px;padding:10px 12px;line-height:1.6}
+
+/* ---------------- 页面块 ---------------- */
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:15px;color:var(--text-2)}
+.empty{padding:40px 24px;text-align:center;color:var(--text-2);font-size:15px;line-height:1.7}
+.empty b{color:var(--text)}
+.loading-row{padding:16px;display:flex;gap:12px;align-items:center}
+.loading-row .l1{width:40px;height:40px;border-radius:50%;background:var(--bg-3)}
+.loading-row .l2{flex:1;height:12px;border-radius:6px;background:var(--bg-3);margin-bottom:6px}
+.loading-row .l3{width:60%;height:12px;border-radius:6px;background:var(--bg-3)}
+.more-btn{display:block;width:100%;padding:16px;color:var(--accent);font-size:15px;text-align:center}
+.more-btn:hover{background:var(--bg-hover)}
+
+/* ---------------- 个人主页 ---------------- */
+.profile-hero{position:relative}
+.profile-cover{height:196px;background:linear-gradient(135deg,var(--accent) -20%,var(--purple) 120%);position:relative}
+.profile-cover::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.35) 0 2px,transparent 3px),
+    radial-gradient(circle at 70% 60%,rgba(255,255,255,.25) 0 3px,transparent 4px),
+    radial-gradient(circle at 45% 85%,rgba(255,255,255,.2) 0 2px,transparent 3px);
+  background-size:120px 120px,180px 180px,90px 90px}
+.profile-cover-actions{position:absolute;top:12px;right:16px;display:flex;gap:8px}
+.profile-cover-actions .icon-btn{background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
+.profile-info{padding:0 16px 16px;margin-top:-46px;position:relative}
+.profile-avatar{width:96px;height:96px;border-radius:50%;border:4px solid var(--bg);overflow:hidden;background:var(--bg-3)}
+.profile-actions-row{display:flex;justify-content:flex-end;margin-top:-36px;margin-bottom:8px;gap:8px}
+.profile-name{font-size:22px;font-weight:800;line-height:1.2}
+.profile-handle{color:var(--text-2);font-size:15px;margin-top:2px}
+.profile-bio{margin-top:12px;font-size:15px;line-height:1.5;color:var(--text);white-space:pre-wrap}
+.profile-meta{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;color:var(--text-2);font-size:14px}
+.profile-meta .pm{display:flex;align-items:center;gap:5px}
+.profile-meta svg{width:16px;height:16px}
+.profile-meta a{color:var(--accent)}
+.profile-meta a:hover{text-decoration:underline}
+.profile-stats{display:flex;gap:18px;margin-top:12px;font-size:14px;color:var(--text-2)}
+.profile-stats b{color:var(--text);font-weight:700}
+.profile-stats span{cursor:pointer}
+.profile-stats span:hover b{text-decoration:underline}
+
+/* ---------------- 通知 ---------------- */
+.notice{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer}
+.notice:hover{background:var(--bg-hover)}
+.notice-ico{width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff}
+.notice-ico.like{background:var(--pink)}
+.notice-ico.repost{background:var(--green)}
+.notice-ico.follow{background:var(--accent)}
+.notice-ico.reply{background:var(--text-2)}
+.notice-ico svg{width:19px;height:19px}
+.notice-body{flex:1;min-width:0;font-size:15px;line-height:1.4}
+.notice-body b{font-weight:700}
+.notice-text{color:var(--text-2);margin-top:2px;font-size:14px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.notice-avatars{display:flex;margin-top:8px}
+.notice-avatars .avatar{margin-right:-8px;border:2px solid var(--bg)}
+
+/* ---------------- 私信 ---------------- */
+.dm-list-item{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer}
+.dm-list-item:hover{background:var(--bg-hover)}
+.dm-name{font-size:15px;font-weight:700}
+.dm-preview{font-size:14px;color:var(--text-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm-time{margin-left:auto;color:var(--text-2);font-size:13px;flex:0 0 auto}
+.dm-thread{display:flex;flex-direction:column;min-height:calc(100vh - 60px)}
+.dm-messages{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:75%;padding:12px 16px;border-radius:22px;font-size:15px;line-height:1.45;
+  background:var(--bg-2);border:1px solid var(--border);align-self:flex-start}
+.bubble.mine{background:var(--accent-soft);border-color:rgba(29,155,240,.35);align-self:flex-end;color:var(--text)}
+.bubble-time{font-size:12px;color:var(--text-3);margin-top:6px}
+.dm-compose{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--bg);border-top:1px solid var(--border)}
+.dm-compose input{flex:1;height:44px;border-radius:999px;background:var(--bg-2);border:1px solid var(--border);
+  padding:0 16px;outline:none;font-size:15px;color:var(--text)}
+.dm-compose input:focus{border-color:var(--accent)}
+
+/* ---------------- 设置 ---------------- */
+.set-block{padding:16px;border-bottom:1px solid var(--border)}
+.set-block h3{font-size:16px;margin-bottom:12px}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-size:15px}
+.set-row .sr-label{color:var(--text)}
+.set-row .sr-desc{color:var(--text-2);font-size:13px;margin-top:2px}
+.theme-swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:64px;height:44px;border-radius:12px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:12px}
+.swatch.is-on{border-color:var(--accent)}
+.swatch.dark{background:#000;color:#e7e9ea}
+.swatch.dim{background:#15202b;color:#f7f9f9}
+.swatch.light{background:#fff;color:#0f1419;border-color:#ddd}
+.accent-row{display:flex;gap:10px;flex-wrap:wrap}
+.accent-dot{width:30px;height:30px;border-radius:50%;border:2px solid transparent}
+.accent-dot.is-on{border-color:var(--text);outline:2px solid var(--bg);outline-offset:2px}
+.setout{margin-top:8px;color:#f4212e}
+
+/* ---------------- 搜索页 ---------------- */
+.search-tabs{display:flex;gap:4px;padding:0 16px 12px;flex-wrap:wrap}
+.search-tabs .tab{flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;background:var(--bg-2);font-size:14px}
+.search-tabs .tab.is-active{background:var(--text);color:var(--bg)}
+.search-tabs .tab::after{display:none}
+
+/* ---------------- 弹层 / 提示 ---------------- */
+.modal-mask{position:fixed;inset:0;background:var(--overlay);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{width:600px;max-width:100%;background:var(--bg);border-radius:16px;border:1px solid var(--border);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border)}
+.modal-title{font-size:18px;font-weight:800}
+.modal-close{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--bg-2)}
+.modal-body{padding:16px}
+.modal-body textarea{width:100%;min-height:120px;background:transparent;border:0;outline:none;font-size:18px;line-height:1.45;color:var(--text);resize:vertical}
+.toast{
+  position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);z-index:90;
+  background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:80vw;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* 移动端底栏 */
+.mobile-bar{display:none}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width:1265px){
+  .app-cols{max-width:100%}
+  .col-main{flex-basis:88px;width:88px}
+  .nav-label,.brand-word,.compose-btn span,.me-card .me-text{display:none}
+  .compose-btn{width:52px;height:52px;border-radius:50%;margin:16px auto 8px}
+  .compose-btn .icon-plus{display:block}
+  .me-card{justify-content:center;padding:10px 0}
+  .me-more{display:none}
+  .nav-item{gap:0;justify-content:center}
+}
+@media (max-width:1080px){
+  .col-side{display:none}
+  .app-cols{max-width:calc(var(--sidebar) + var(--center))}
+}
+@media (max-width:720px){
+  .col-main{display:none}
+  .col-feed{max-width:100%;flex:1 1 100%;border-left:0;border-right:0}
+  .app-cols{display:block}
+  .post{padding:12px}
+  .mobile-bar{
+    display:flex;position:fixed;bottom:0;left:0;right:0;height:56px;z-index:10;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);border-top:1px solid var(--border);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .mobile-bar .mb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--text-2)}
+  .mobile-bar .mb.is-active{color:var(--accent)}
+  .mobile-bar .mb svg{width:24px;height:24px}
+  .head-brand{display:block;width:26px;height:26px;flex:0 0 26px}
+  body{padding-bottom:60px}
+  .auth-page{grid-template-columns:1fr;min-height:auto}
+  .auth-hero{display:none}
+  .auth-form-col{padding:28px 20px;max-width:100%}
+  .auth-title{font-size:28px}
+  .modal{width:100%}
+}
+@media (max-width:400px){
+  .post-actions{max-width:none}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="boot">
+    <div class="boot-mark"></div>
+    <div class="boot-line">正在加载…</div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript>这个站点需要开启 JavaScript 才能使用。</noscript>
+<script>
+/* 站点配置：改这里就能换品牌名、域名、接口地址 */
+window.APP_CONFIG = {
+  siteName: '微语',
+  siteTagline: '说点真话的地方',
+  // 留空表示使用当前域名下的 /api（推荐：和 Pages 同域，走 Worker 路由）
+  apiBase: '',
+  // auto = 先试 Worker，连不上就用本机演示数据；api = 只用 Worker；demo = 只用本机数据
+  mode: 'auto',
+  // 信息流自动同步间隔（毫秒），0 表示关闭轮询
+  syncInterval: 15000,
+  maxPostLength: 280,
+  accent: '#1d9bf0'
+};
+
+</script>
+<script>
+/* 通用工具与小图标 */
+(function () {
+  const ICONS = {
+    home: '<path fill="currentColor" d="M12 1.7 0.6 8.8l1.1 1.7L3 9.7V19.5A2.5 2.5 0 0 0 5.5 22h13A2.5 2.5 0 0 0 21 19.5V9.7l1.3.8 1.1-1.7L12 1.7zM12 16.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>',
+    homeFill: '<path fill="currentColor" d="M12 1.7 0.6 8.8l1.1 1.7L3 9.7V19.5A2.5 2.5 0 0 0 5.5 22h13A2.5 2.5 0 0 0 21 19.5V9.7l1.3.8 1.1-1.7L12 1.7zM12 16.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>',
+    search: '<path fill="currentColor" d="M10.25 3.75a6.5 6.5 0 1 0 4.6 11.1l4.78 4.78 1.42-1.42-4.78-4.78A6.5 6.5 0 0 0 10.25 3.75zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/>',
+    bell: '<path fill="currentColor" d="M12 2c-4.06 0-7.5 3.02-8 7.05L2.87 18H7.1a4.9 4.9 0 0 0 9.8 0h4.23L20 9.04C19.5 5.02 16.06 2 12 2zM9.17 18a2.83 2.83 0 0 0 5.66 0H9.17z"/>',
+    bellOutline: '<path fill="currentColor" d="M19.99 9.04C19.48 5.02 16.05 2 12 2S4.51 5.02 4 9.04L2.87 18h4.23a4.9 4.9 0 0 0 9.8 0h4.23L20 9.04zM12 20c-1.31 0-2.42-.84-2.83-2h5.66c-.41 1.16-1.52 2-2.83 2zm-6.87-4 .85-6.7C6.36 6.27 8.94 4 12 4s5.63 2.27 6.01 5.3L18.86 16H5.13z"/>',
+    mail: '<path fill="currentColor" d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.5-.5a.5.5 0 0 0-.5.5v2.76l8 3.64 8-3.64V5.5a.5.5 0 0 0-.5-.5h-15zm15.5 5.46-8 3.64-8-3.64V18.5a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5v-8.04z"/>',
+    bookmark: '<path fill="currentColor" d="M4 4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v18.4l-8-5.9-8 5.9V4.5zm2.5-.5a.5.5 0 0 0-.5.5v13.6l6-4.43 6 4.43V4.5a.5.5 0 0 0-.5-.5h-11z"/>',
+    bookmarkFill: '<path fill="currentColor" d="M4 4.5A2.5 2.5 0 0 1 6.5 2h11A2.5 2.5 0 0 1 20 4.5v18.4l-8-5.9-8 5.9V4.5z"/>',
+    list: '<path fill="currentColor" d="M3 4.5A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5v1A1.5 1.5 0 0 1 19.5 7h-15A1.5 1.5 0 0 1 3 5.5v-1zm0 6A1.5 1.5 0 0 1 4.5 9h15A1.5 1.5 0 0 1 21 10.5v1A1.5 1.5 0 0 1 19.5 13h-15A1.5 1.5 0 0 1 3 11.5v-1zm0 6A1.5 1.5 0 0 1 4.5 15h15A1.5 1.5 0 0 1 21 16.5v1A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-1z"/>',
+    user: '<path fill="currentColor" d="M17.86 18.5a7.5 7.5 0 0 0-11.72 0A10.5 10.5 0 0 1 12 15.5c2.32 0 4.46 1.1 5.86 3zM12 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zm0 2a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM12 14a9 9 0 0 1 9 9h-2a7 7 0 1 0-14 0H3a9 9 0 0 1 9-9z"/>',
+    more: '<path fill="currentColor" d="M3 12a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm7 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0zm7 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0z"/>',
+    plus: '<path fill="currentColor" d="M11 11V4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/>',
+    back: '<path fill="currentColor" d="M7.41 12 15 4.41 13.59 3 4.59 12l9 9L15 19.59 7.41 12z"/>',
+    close: '<path fill="currentColor" d="M10.59 12 4 5.41 5.41 4 12 10.59 18.59 4 20 5.41 13.41 12 20 18.59 18.59 20 12 13.41 5.41 20 4 18.59 10.59 12z"/>',
+    image: '<path fill="currentColor" d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13A2.5 2.5 0 0 1 18.5 21h-13A2.5 2.5 0 0 1 3 18.5v-13zm2.5-.5a.5.5 0 0 0-.5.5v9.3l4.2-4.2a1 1 0 0 1 1.4 0l3.3 3.3 2.3-2.3a1 1 0 0 1 1.4 0l1.9 1.9V5.5a.5.5 0 0 0-.5-.5h-13zm13 14a.5.5 0 0 0 .5-.5v-2l-2.6-2.6-2.3 2.3-3.3-3.3L5 16.4v2.1a.5.5 0 0 0 .5.5h13zM8 6.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>',
+    poll: '<path fill="currentColor" d="M7 3h10A4 4 0 0 1 21 7v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm1 4v10h2V7H8zm5 3v7h2v-7h-2zm-8 3v4h2v-4H5z" opacity=".9"/>',
+    emoji: '<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM8.5 9.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM7.8 14.2c1 1.9 2.6 3 4.2 3s3.2-1.1 4.2-3l-1.8-.9c-.6 1.2-1.6 1.9-2.4 1.9s-1.8-.7-2.4-1.9l-1.8.9z"/>',
+    schedule: '<path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-.5 3v5.3l4 2.4 1-1.7-3-1.8V7h-2z"/>',
+    location: '<path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 2a5 5 0 0 0-5 5c0 2.7 2.5 6.7 5 9.9 2.5-3.2 5-7.2 5-9.9a5 5 0 0 0-5-5zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>',
+    link: '<path fill="currentColor" d="M13.5 3.5 17 0l7 7-3.5 3.5-2.1-2.1 1.4-1.4-3.5-3.5-1.4 1.4-2.1-2.1zm-4.9 12.6L5.1 19.6l-3.5-3.5L5.1 12.6l2.1 2.1-1.4 1.4 3.5 3.5 1.4-1.4 2.1 2.1H0z" opacity="0"/>',
+    reply: '<path fill="currentColor" d="M1.75 10c0-4.42 3.58-8 8-8h4.37c4.49 0 8.13 3.64 8.13 8.13 0 2.96-1.61 5.68-4.2 7.11l-8.05 4.46v-3.69h-.07C4.24 18.1.57 14.49.57 9.99L1.75 10zm8-6a6 6 0 0 0-6 6c0 3.37 2.77 6.08 6.14 6.01l.35-.01h1.76v2.3l5.09-2.81c1.95-1.08 3.16-3.13 3.16-5.36 0-3.39-2.74-6.13-6.13-6.13H9.75z"/>',
+    repost: '<path fill="currentColor" d="M4.5 3.88 8.93 8l-1.36 1.46L5.5 7.55V16a2 2 0 0 0 2 2H13v2H7.5a4 4 0 0 1-4-4V7.55L1.43 9.48.07 8.02 4.5 3.88zM16.5 6H11V4h5.5a4 4 0 0 1 4 4v8.45l2.07-1.93 1.36 1.46-4.43 4.14-4.43-4.14 1.36-1.46 2.07 1.93V8a2 2 0 0 0-2-2z"/>',
+    like: '<path fill="currentColor" d="M16.7 5.5c-1.22-.06-2.68.51-3.89 2.16l-.81 1.09-.8-1.09C9.98 6.01 8.53 5.44 7.3 5.5c-1.24.07-2.35.78-2.91 1.91-.55 1.12-.63 2.78.48 4.82 1.07 1.97 3.26 4.27 7.13 6.61 3.87-2.34 6.05-4.64 7.13-6.61 1.11-2.04 1.03-3.7.48-4.82-.56-1.13-1.67-1.84-2.91-1.91zm4.19 7.69c-1.35 2.48-4 5.12-8.38 7.67l-.5.3-.5-.3c-4.38-2.55-7.03-5.19-8.39-7.67-1.36-2.5-1.41-4.86-.51-6.67.89-1.79 2.65-2.91 4.6-3.01 1.65-.09 3.37.56 4.8 2.01 1.43-1.45 3.15-2.1 4.79-2.01 1.96.1 3.72 1.22 4.6 3.01.9 1.81.85 4.17-.51 6.67z"/>',
+    likeFill: '<path fill="currentColor" d="M20.88 13.19c-1.35 2.48-4 5.12-8.38 7.67l-.5.3-.5-.3c-4.38-2.55-7.03-5.19-8.39-7.67-1.36-2.5-1.41-4.86-.51-6.67.89-1.79 2.65-2.91 4.6-3.01 1.65-.09 3.37.56 4.8 2.01 1.43-1.45 3.15-2.1 4.79-2.01 1.96.1 3.72 1.22 4.6 3.01.9 1.81.85 4.17-.51 6.67z"/>',
+    view: '<path fill="currentColor" d="M8.75 22V2h2v20h-2zM18 22V8.5h2V22h-2zM4 22l.004-10h2L6 22H4zm9.248 0v-21h2v21h-2z" opacity=".0"/><path fill="currentColor" d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z"/>',
+    share: '<path fill="currentColor" d="M12 2.59 17.7 8.29l-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.4-1.42L12 2.59zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5A2.5 2.5 0 0 1 3 18.5V15h2v3.5a.5.5 0 0 0 .5.5h12.98a.5.5 0 0 0 .5-.5L19 15h2z"/>',
+    verified: '<path fill="currentColor" d="M20.4 11c-.02-.65-.22-1.27-.57-1.82-.36-.54-.85-.97-1.44-1.24.22-.61.27-1.26.14-1.9-.13-.63-.44-1.22-.88-1.69-.47-.44-1.05-.75-1.69-.88-.63-.13-1.29-.08-1.9.14-.27-.59-.7-1.09-1.24-1.44S11.65 1.62 11 1.6c-.65.02-1.27.22-1.81.57-.54.36-.97.85-1.24 1.44-.61-.22-1.27-.27-1.9-.14-.64.13-1.22.44-1.69.88-.45.47-.75 1.06-.88 1.69-.13.63-.08 1.29.14 1.9-.58.27-1.08.7-1.44 1.24-.36.54-.56 1.17-.58 1.82.02.65.22 1.28.58 1.82.36.54.86.97 1.44 1.24-.22.61-.27 1.26-.14 1.9.13.63.43 1.22.88 1.69.47.44 1.05.75 1.69.88.63.13 1.29.08 1.9-.14.27.59.7 1.08 1.24 1.44.54.35 1.17.55 1.82.57.65-.02 1.28-.21 1.82-.57.54-.35.97-.85 1.24-1.44.6.24 1.27.3 1.9.16.64-.13 1.22-.45 1.68-.91.46-.46.78-1.04.91-1.68.13-.63.08-1.3-.16-1.9.58-.28 1.08-.71 1.44-1.25.35-.54.55-1.17.57-1.82zM9.66 14.85l-3.43-3.43 1.3-1.3 2.07 2.07 4.4-4.79 1.35 1.24-5.69 6.21z"/>',
+    settings: '<path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/><path fill="currentColor" d="M10.6 1.9h2.8l.4 2.4 1.7 1 2.3-.8 1.4 2.4-1.8 1.6v2l1.8 1.6-1.4 2.4-2.3-.8-1.7 1-.4 2.4h-2.8l-.4-2.4-1.7-1-2.3.8L4.3 18l1.8-1.6v-2L4.3 12.8l1.4-2.4 2.3.8 1.7-1 .4-2.4z" opacity=".9"/>',
+    check: '<path fill="currentColor" d="M9.66 18.5 4.2 13l1.4-1.4 4.06 4.05 9.34-9.15 1.4 1.4L9.66 18.5z"/>',
+    chevron: '<path fill="currentColor" d="M6 9l6 6 6-6 1.4 1.4L12 17.8 4.6 10.4 6 9z"/>',
+    sparkle: '<path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2z"/>',
+    lock: '<path fill="currentColor" d="M6 10V8a6 6 0 1 1 12 0v2h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h8V8a4 4 0 1 0-8 0v2zm-2 2v8h12v-8H6z"/>'
+  };
+
+  function icon(name, cls) {
+    const path = ICONS[name] || ICONS.search;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" class="' + (cls || '') + '">' + path + '</svg>';
+  }
+
+  const COLORS = ['#1d9bf0', '#7856ff', '#f91880', '#00ba7c', '#ff7a00', '#536471', '#e0245e', '#17bf63', '#ffad1f', '#794bc4'];
+
+  function hashOf(str) {
+    let h = 0;
+    str = String(str || 'x');
+    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    return h;
+  }
+
+  function avatar(user, size) {
+    const u = user || {};
+    const name = u.name || u.handle || '匿名';
+    if (u.avatar) {
+      return '<span class="avatar ' + (size || '') + '"><img src="' + esc(u.avatar) + '" alt="' + esc(name) + '" loading="lazy" onerror="this.style.display=\'none\'"></span>';
+    }
+    const c1 = COLORS[hashOf(name) % COLORS.length];
+    const c2 = COLORS[(hashOf(name) + 3) % COLORS.length];
+    const ch = (name.trim()[0] || '匿').toUpperCase();
+    return '<span class="avatar ' + (size || '') + '"><span class="avatar-text" style="background:linear-gradient(135deg,' + c1 + ',' + c2 + ')">' + esc(ch) + '</span></span>';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function timeAgo(iso) {
+    if (!iso) return '';
+    const t = typeof iso === 'number' ? iso : Date.parse(iso.includes('T') ? iso : iso.replace(' ', 'T') + 'Z');
+    if (isNaN(t)) return '';
+    const diff = Math.max(0, Date.now() - t) / 1000;
+    if (diff < 10) return '刚刚';
+    if (diff < 60) return Math.floor(diff) + '秒';
+    if (diff < 3600) return Math.floor(diff / 60) + '分钟';
+    if (diff < 86400) return Math.floor(diff / 3600) + '小时';
+    const d = new Date(t);
+    const now = new Date();
+    if (diff < 86400 * 7 && d.getMonth() === now.getMonth()) return d.getDate() + '天';
+    if (d.getFullYear() === now.getFullYear()) return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+
+  function fullTime(iso) {
+    if (!iso) return '';
+    const t = typeof iso === 'number' ? iso : Date.parse(iso.includes('T') ? iso : iso.replace(' ', 'T') + 'Z');
+    if (isNaN(t)) return '';
+    const d = new Date(t);
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function num(n) {
+    n = Number(n || 0);
+    if (n >= 100000000) return (n / 100000000).toFixed(1).replace('.0', '') + '亿';
+    if (n >= 10000) return (n / 10000).toFixed(1).replace('.0', '') + '万';
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function richText(text) {
+    let s = esc(text || '');
+    s = s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/(^|\s)(#[\p{L}\p{N}_]+)/gu, '$1<span class="tag">$2</span>');
+    s = s.replace(/(^|\s)(@[\w.-]{1,20})/g, '$1<a href="#" data-handle="$2" class="mention">$2</a>');
+    return s;
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+
+  window.UI = { icon: icon, avatar: avatar, esc: esc, timeAgo: timeAgo, fullTime: fullTime, num: num, richText: richText, toast: toast, ICONS: ICONS };
+})();
+
+</script>
+<script>
+/* 数据层：优先调用 Cloudflare Worker 接口，连不上时退回本机演示数据 */
+(function () {
+  const CFG = window.APP_CONFIG;
+  const BASE = (CFG.apiBase || '').replace(/\/$/, '');
+  const TOKEN_KEY = 'weiyu.token';
+  const DEMO_KEY = 'weiyu.demo.v1';
+
+  const Api = {
+    demo: false,
+    token: localStorage.getItem(TOKEN_KEY) || '',
+    user: null
+  };
+
+  function setToken(t) {
+    Api.token = t || '';
+    if (t) localStorage.setItem(TOKEN_KEY, t);
+    else localStorage.removeItem(TOKEN_KEY);
+  }
+
+  async function request(path, options) {
+    options = options || {};
+    const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+    if (Api.token) headers.Authorization = 'Bearer ' + Api.token;
+    const res = await fetch(BASE + path, {
+      method: options.method || 'GET',
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) {
+      const msg = (data && (data.error || data.message)) || ('请求失败 ' + res.status);
+      const err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    return data || {};
+  }
+
+  /* ------------------------ 演示数据 ------------------------ */
+  const now = Date.now();
+  const DEMO_SEED = {
+    users: [
+      { handle: 'lin', name: '林一', verified: true, bio: '写字的人。白天写代码，晚上写废话。', location: '杭州', link: 'lin.example.com', followers: 1284, following: 231, createdAt: now - 900 * 864e5 },
+      { handle: 'moyu', name: '摸鱼观察员', verified: false, bio: '记录办公室里的荒诞日常。', location: '上海', followers: 620, following: 88, createdAt: now - 500 * 864e5 },
+      { handle: 'yan', name: '严冬', verified: true, bio: '摄影 / 城市 / 雨。', location: '成都', followers: 5321, following: 431, createdAt: now - 1200 * 864e5 },
+      { handle: 'keke', name: '可可', verified: false, bio: '今天也要好好吃饭。', location: '广州', followers: 214, following: 156, createdAt: now - 300 * 864e5 },
+      { handle: 'sea', name: '海边来信', verified: false, bio: '一个写长句子的人。', location: '厦门', followers: 980, following: 92, createdAt: now - 700 * 864e5 }
+    ],
+    posts: [
+      { id: 'd1', handle: 'lin', content: '把首页重写了一遍，删掉三分之一的代码，页面反而更快了。\n有时候加法是本能，减法才是功夫。', createdAt: now - 3 * 60e3, likes: 42, reposts: 6, replies: 4, views: 1280 },
+      { id: 'd2', handle: 'yan', content: '下雨的城市最好看，因为所有人都在赶路，只有你在看。', createdAt: now - 26 * 60e3, likes: 128, reposts: 21, replies: 9, views: 4300 },
+      { id: 'd3', handle: 'moyu', content: '上午开了三个会，结论是：下周三再开一个会决定这件事。', createdAt: now - 55 * 60e3, likes: 305, reposts: 88, replies: 31, views: 9800 },
+      { id: 'd4', handle: 'sea', content: '夜里十一点的海边，风把话都吹散了，只剩下一个个短句。', createdAt: now - 4 * 3600e3, likes: 61, reposts: 3, replies: 2, views: 2100 },
+      { id: 'd5', handle: 'keke', content: '今天的午饭：番茄鸡蛋面。\n面有点软，但汤是甜的。', createdAt: now - 9 * 3600e3, likes: 24, reposts: 1, replies: 5, views: 860 },
+      { id: 'd6', handle: 'lin', content: '不建议在深夜做产品决策。深夜的你只想把按钮做大一点。', createdAt: now - 20 * 3600e3, likes: 76, reposts: 9, replies: 6, views: 3200 }
+    ],
+    follows: { lin: ['yan', 'sea'], moyu: ['lin'], keke: ['lin', 'yan'] },
+    likes: {}, reposts: {}, bookmarks: {},
+    replies: {
+      d1: [{ id: 'r1', handle: 'moyu', content: '减法确实难，尤其是删自己写的。', createdAt: now - 2 * 60e3 }],
+      d3: [{ id: 'r2', handle: 'keke', content: '这个会是不是叫「对齐」？', createdAt: now - 40 * 60e3 }]
+    },
+    notifications: [
+      { id: 'n1', type: 'like', from: 'yan', text: '赞了你的帖子', createdAt: now - 12 * 60e3 },
+      { id: 'n2', type: 'follow', from: 'sea', text: '关注了你', createdAt: now - 2 * 3600e3 },
+      { id: 'n3', type: 'reply', from: 'moyu', text: '回复：减法确实难，尤其是删自己写的。', createdAt: now - 50 * 60e3 }
+    ],
+    dms: {
+      yan: [{ from: 'yan', text: '你那组照片的原图还在吗？', createdAt: now - 3 * 3600e3 }, { from: 'me', text: '在，晚点发你。', createdAt: now - 2.9 * 3600e3 }],
+      sea: [{ from: 'sea', text: '新写的那篇我看了，第三段很好。', createdAt: now - 26 * 3600e3 }]
+    }
+  };
+
+  function demoLoad() {
+    try {
+      const raw = localStorage.getItem(DEMO_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && d.users && d.posts) return d;
+      }
+    } catch (e) {}
+    const fresh = JSON.parse(JSON.stringify(DEMO_SEED));
+    localStorage.setItem(DEMO_KEY, JSON.stringify(fresh));
+    return fresh;
+  }
+
+  function demoSave(d) {
+    try { localStorage.setItem(DEMO_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  function delay(v) {
+    return new Promise(function (resolve) { setTimeout(function () { resolve(v); }, 220); });
+  }
+
+  function demoUser(d, handle) {
+    return d.users.find(function (u) { return u.handle === handle; }) || null;
+  }
+
+  function shape(d, p) {
+    const a = demoUser(d, p.handle) || { handle: p.handle, name: p.handle };
+    const me = (Api.user && Api.user.handle) || '';
+    return {
+      id: p.id,
+      content: p.content,
+      image: p.image || null,
+      createdAt: new Date(p.createdAt).toISOString(),
+      author: { handle: a.handle, name: a.name, avatar: a.avatar || null, verified: !!a.verified },
+      likes: (p.likes || 0) + ((d.likes[p.id] || []).includes(me) ? 1 : 0),
+      reposts: (p.reposts || 0) + ((d.reposts[p.id] || []).length),
+      replies: ((d.replies[p.id] || []).length),
+      views: p.views || 0,
+      liked: (d.likes[p.id] || []).includes(me),
+      reposted: (d.reposts[p.id] || []).includes(me),
+      bookmarked: (d.bookmarks[me] || []).includes(p.id),
+      parentId: p.parentId || null
+    };
+  }
+
+  function demoApi() {
+    return {
+      async register(handle, name, password) {
+        const d = demoLoad();
+        handle = (handle || '').replace(/^@/, '').trim();
+        if (!handle) throw new Error('请填写用户名');
+        if (demoUser(d, handle)) throw new Error('这个用户名已被占用');
+        const u = { handle: handle, name: name || handle, verified: false, bio: '', followers: 0, following: 0, createdAt: Date.now(), pw: password };
+        d.users.push(u);
+        demoSave(d);
+        Api.user = u;
+        setToken('demo-' + handle);
+        return delay({ user: u });
+      },
+      async login(handle, password) {
+        const d = demoLoad();
+        handle = (handle || '').replace(/^@/, '').trim();
+        const u = demoUser(d, handle);
+        if (!u) throw new Error('用户不存在');
+        if (u.pw && u.pw !== password) throw new Error('密码不对');
+        Api.user = u;
+        setToken('demo-' + handle);
+        return delay({ user: u });
+      },
+      async me() {
+        if (!Api.token) throw new Error('未登录');
+        const d = demoLoad();
+        const h = Api.token.replace('demo-', '');
+        const u = demoUser(d, h);
+        if (!u) throw new Error('未登录');
+        Api.user = u;
+        return { user: u };
+      },
+      async feed(tab) {
+        const d = demoLoad();
+        let list = d.posts.slice();
+        if (tab === 'following' && Api.user) {
+          const f = (d.follows[Api.user.handle] || []);
+          list = list.filter(function (p) { return f.includes(p.handle) || p.handle === Api.user.handle; });
+        }
+        return delay({ posts: list.sort(function (a, b) { return b.createdAt - a.createdAt; }).map(function (p) { return shape(d, p); }) });
+      },
+      async post(id) {
+        const d = demoLoad();
+        const p = d.posts.find(function (x) { return x.id === id; });
+        if (!p) throw new Error('帖子不存在');
+        const replies = (d.replies[id] || []).map(function (r) {
+          const a = demoUser(d, r.handle) || { handle: r.handle, name: r.handle };
+          return { id: r.id, content: r.content, createdAt: new Date(r.createdAt).toISOString(),
+            author: { handle: a.handle, name: a.name, avatar: a.avatar || null, verified: !!a.verified },
+            image: null, likes: (d.likes[r.id] || []).length, reposts: (d.reposts[r.id] || []).length, replies: 0,
+            views: r.views || 0, liked: false, reposted: false, bookmarked: false, parentId: id };
+        });
+        return delay({ post: shape(d, p), replies: replies });
+      },
+      async createPost(content, image, parentId) {
+        const d = demoLoad();
+        if (!Api.user) throw new Error('请先登录');
+        if (!content || !content.trim()) throw new Error('写点什么再发');
+        const p = { id: 'p' + Date.now(), handle: Api.user.handle, content: content.trim(), image: image || null, createdAt: Date.now(), likes: 0, reposts: 0, replies: 0, views: 0, parentId: parentId || null };
+        if (parentId) {
+          d.replies[parentId] = d.replies[parentId] || [];
+          d.replies[parentId].push({ id: p.id, handle: p.handle, content: p.content, createdAt: p.createdAt });
+          const target = d.posts.find(function (x) { return x.id === parentId; });
+          if (target) target.replies = d.replies[parentId].length;
+        } else {
+          d.posts.push(p);
+        }
+        if (Api.user.handle !== p.handle) {
+          d.notifications.unshift({ id: 'n' + Date.now(), type: 'reply', from: p.handle, text: '回复了你的帖子', createdAt: Date.now() });
+        }
+        demoSave(d);
+        return delay({ post: shape(d, p) });
+      },
+      async like(id) {
+        const d = demoLoad();
+        if (!Api.user) throw new Error('请先登录');
+        const me = Api.user.handle;
+        d.likes[id] = d.likes[id] || [];
+        const i = d.likes[id].indexOf(me);
+        if (i >= 0) d.likes[id].splice(i, 1); else d.likes[id].push(me);
+        demoSave(d);
+        return delay({ liked: i < 0 });
+      },
+      async repost(id) {
+        const d = demoLoad();
+        if (!Api.user) throw new Error('请先登录');
+        const me = Api.user.handle;
+        d.reposts[id] = d.reposts[id] || [];
+        const i = d.reposts[id].indexOf(me);
+        if (i >= 0) d.reposts[id].splice(i, 1); else d.reposts[id].push(me);
+        demoSave(d);
+        return delay({ reposted: i < 0 });
+      },
+      async bookmark(id) {
+        const d = demoLoad();
+        if (!Api.user) throw new Error('请先登录');
+        const me = Api.user.handle;
+        d.bookmarks[me] = d.bookmarks[me] || [];
+        const i = d.bookmarks[me].indexOf(id);
+        if (i >= 0) d.bookmarks[me].splice(i, 1); else d.bookmarks[me].push(id);
+        demoSave(d);
+        return delay({ bookmarked: i < 0 });
+      },
+      async bookmarks() {
+        const d = demoLoad();
+        const me = (Api.user && Api.user.handle) || '';
+        const ids = d.bookmarks[me] || [];
+        return delay({ posts: d.posts.filter(function (p) { return ids.includes(p.id); }).map(function (p) { return shape(d, p); }) });
+      },
+      async profile(handle) {
+        const d = demoLoad();
+        const u = demoUser(d, handle);
+        if (!u) throw new Error('用户不存在');
+        const me = Api.user && Api.user.handle;
+        const posts = d.posts.filter(function (p) { return p.handle === handle; }).map(function (p) { return shape(d, p); });
+        return delay({
+          user: Object.assign({}, u, {
+            followers: (u.followers || 0) + ((d.followers && d.followers[handle] || []).length),
+            following: (u.following || 0),
+            isFollowing: me ? ((d.follows[me] || []).includes(handle)) : false,
+            isMe: me === handle
+          }),
+          posts: posts
+        });
+      },
+      async follow(handle) {
+        const d = demoLoad();
+        if (!Api.user) throw new Error('请先登录');
+        const me = Api.user.handle;
+        d.follows[me] = d.follows[me] || [];
+        const i = d.follows[me].indexOf(handle);
+        if (i >= 0) d.follows[me].splice(i, 1); else {
+          d.follows[me].push(handle);
+          d.notifications.unshift({ id: 'n' + Date.now(), type: 'follow', from: me, text: '关注了你', createdAt: Date.now() });
+        }
+        demoSave(d);
+        return delay({ following: i < 0 });
+      },
+      async updateProfile(patch) {
+        const d = demoLoad();
+        if (!Api.user) throw new Error('请先登录');
+        const u = demoUser(d, Api.user.handle);
+        if (!u) throw new Error('用户不存在');
+        ['name','bio','location','link','avatar'].forEach(function (k) {
+          if (patch[k] !== undefined) u[k] = patch[k];
+        });
+        demoSave(d);
+        Api.user = u;
+        return delay({ user: u });
+      },
+      async notifications() {
+        const d = demoLoad();
+        return delay({ items: d.notifications });
+      },
+      async conversations() {
+        const d = demoLoad();
+        const items = Object.keys(d.dms).map(function (h) {
+          const u = demoUser(d, h) || { handle: h, name: h };
+          const msgs = d.dms[h];
+          const last = msgs[msgs.length - 1];
+          return { handle: h, name: u.name, avatar: u.avatar || null, verified: !!u.verified, text: last ? last.text : '', createdAt: new Date(last ? last.createdAt : Date.now()).toISOString() };
+        });
+        return delay({ items: items });
+      },
+      async dm(handle) {
+        const d = demoLoad();
+        const u = demoUser(d, handle) || { handle: handle, name: handle };
+        const msgs = (d.dms[handle] || []).map(function (m) {
+          return { id: m.id || String(m.createdAt), from: m.from, text: m.text, createdAt: new Date(m.createdAt).toISOString() };
+        });
+        return delay({ user: { handle: u.handle, name: u.name, avatar: u.avatar || null, verified: !!u.verified }, messages: msgs });
+      },
+      async sendDm(handle, text) {
+        const d = demoLoad();
+        if (!Api.user) throw new Error('请先登录');
+        d.dms[handle] = d.dms[handle] || [];
+        const m = { from: 'me', text: text, createdAt: Date.now() };
+        d.dms[handle].push(m);
+        demoSave(d);
+        return delay({ message: { id: String(m.createdAt), from: 'me', text: text, createdAt: new Date(m.createdAt).toISOString() } });
+      },
+      async trends() {
+        const d = demoLoad();
+        const tags = [
+          { label: '正在发生 · 科技', title: '#重写首页', count: '1,204 条帖子' },
+          { label: '正在发生 · 生活', title: '#深夜食堂', count: '3.1 万条帖子' },
+          { label: '正在发生 · 摄影', title: '#雨天城市', count: '8,920 条帖子' }
+        ];
+        const users = d.users.filter(function (u) { return u.handle !== (Api.user && Api.user.handle); }).slice(0, 3)
+          .map(function (u) { return { handle: u.handle, name: u.name, avatar: u.avatar || null, verified: !!u.verified }; });
+        return delay({ tags: tags, users: users });
+      },
+      async search(q) {
+        const d = demoLoad();
+        q = (q || '').trim();
+        const users = d.users.filter(function (u) {
+          return u.handle.indexOf(q) >= 0 || (u.name || '').indexOf(q) >= 0;
+        }).map(function (u) { return { handle: u.handle, name: u.name, avatar: u.avatar || null, verified: !!u.verified }; });
+        const posts = d.posts.filter(function (p) { return p.content.indexOf(q) >= 0; })
+          .map(function (p) { return shape(d, p); });
+        return delay({ users: users, posts: posts });
+      }
+    };
+  }
+
+  /* ------------------------ 真实接口 ------------------------ */
+  function realApi() {
+    return {
+      async register(handle, name, password) {
+        const r = await request('/api/register', { method: 'POST', body: { handle: handle, name: name, password: password } });
+        setToken(r.token); Api.user = r.user; return r;
+      },
+      async login(handle, password) {
+        const r = await request('/api/login', { method: 'POST', body: { handle: handle, password: password } });
+        setToken(r.token); Api.user = r.user; return r;
+      },
+      async me() {
+        const r = await request('/api/me');
+        Api.user = r.user;
+        return r;
+      },
+      async feed(tab) { return request('/api/feed?tab=' + encodeURIComponent(tab || 'for-you')); },
+      async post(id) { return request('/api/posts/' + encodeURIComponent(id)); },
+      async createPost(content, image, parentId) {
+        return request('/api/posts', { method: 'POST', body: { content: content, image: image, parentId: parentId || null } });
+      },
+      async like(id) { return request('/api/like/' + encodeURIComponent(id), { method: 'POST' }); },
+      async repost(id) { return request('/api/repost/' + encodeURIComponent(id), { method: 'POST' }); },
+      async bookmark(id) { return request('/api/bookmark/' + encodeURIComponent(id), { method: 'POST' }); },
+      async bookmarks() { return request('/api/bookmarks'); },
+      async profile(handle) { return request('/api/users/' + encodeURIComponent(handle)); },
+      async follow(handle) { return request('/api/follow/' + encodeURIComponent(handle), { method: 'POST' }); },
+      async updateProfile(patch) { return request('/api/profile', { method: 'POST', body: patch }); },
+      async notifications() { return request('/api/notifications'); },
+      async conversations() { return request('/api/conversations'); },
+      async dm(handle) { return request('/api/dm/' + encodeURIComponent(handle)); },
+      async sendDm(handle, text) { return request('/api/dm/' + encodeURIComponent(handle), { method: 'POST', body: { text: text } }); },
+      async trends() { return request('/api/trends'); },
+      async search(q) { return request('/api/search?q=' + encodeURIComponent(q)); }
+    };
+  }
+
+  let impl = null;
+
+  function pick(mode) {
+    impl = (mode === 'demo') ? demoApi() : realApi();
+    Api.demo = mode === 'demo';
+  }
+
+  function healthCheck() {
+    return new Promise(function (resolve) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = setTimeout(function () { if (ctrl) ctrl.abort(); resolve(false); }, 2500);
+      fetch(BASE + '/api/health', { signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          if (!r.ok) throw new Error('bad status');
+          return r.json();
+        })
+        .then(function (d) { clearTimeout(timer); resolve(!!(d && d.ok)); })
+        .catch(function () { clearTimeout(timer); resolve(false); });
+    });
+  }
+
+  Api.boot = async function () {
+    if (CFG.mode === 'api') { pick('api'); return 'api'; }
+    if (CFG.mode === 'demo') { pick('demo'); return 'demo'; }
+    const ok = await healthCheck();
+    pick(ok ? 'api' : 'demo');
+    return Api.demo ? 'demo' : 'api';
+  };
+
+  ['register', 'login', 'me', 'feed', 'post', 'createPost', 'like', 'repost', 'bookmark',
+    'bookmarks', 'profile', 'follow', 'updateProfile', 'notifications', 'conversations', 'dm', 'sendDm', 'trends', 'search'
+  ].forEach(function (name) {
+    Api[name] = function () {
+      if (!impl) pick('demo');
+      return impl[name].apply(null, arguments);
+    };
+  });
+
+  Api.logout = function () { setToken(''); Api.user = null; };
+  Api.hasToken = function () { return !!Api.token; };
+
+  window.Api = Api;
+})();
+
+</script>
+<script>
+/* 应用主体：路由、布局、视图、交互 */
+(function () {
+  const CFG = window.APP_CONFIG;
+  const el = document.getElementById('app');
+
+  const state = {
+    user: null,
+    guest: false,
+    theme: localStorage.getItem('weiyu.theme') || 'dark',
+    accent: localStorage.getItem('weiyu.accent') || CFG.accent,
+    mode: 'api',
+    unread: 0,
+    savedGuest: localStorage.getItem('weiyu.guest') === '1'
+  };
+
+  /* ---------------- 主题 ---------------- */
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.style.setProperty('--accent', state.accent);
+    document.documentElement.style.setProperty('--accent-hover', shade(state.accent, -12));
+    document.documentElement.style.setProperty('--accent-soft', hexA(state.accent, 0.12));
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#ffffff' : (state.theme === 'dim' ? '#15202b' : '#000000'));
+  }
+  function hexA(hex, a) {
+    const h = hex.replace('#', '');
+    const r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function shade(hex, p) {
+    const h = hex.replace('#', '');
+    const r = Math.max(0, Math.min(255, parseInt(h.substring(0, 2), 16) + p));
+    const g = Math.max(0, Math.min(255, parseInt(h.substring(2, 4), 16) + p));
+    const b = Math.max(0, Math.min(255, parseInt(h.substring(4, 6), 16) + p));
+    return '#' + [r, g, b].map(function (v) { return v.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  /* ---------------- 路由 ---------------- */
+  function route() {
+    const path = location.pathname.replace(/\/+$/, '') || '/';
+    const parts = path.split('/').filter(Boolean);
+    return { path: path, parts: parts, query: new URLSearchParams(location.search) };
+  }
+
+  function go(path, replace) {
+    if (replace) history.replaceState({}, '', path);
+    else history.pushState({}, '', path);
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('popstate', function () { render(); });
+
+  /* ---------------- 组件 ---------------- */
+  const U = window.UI;
+
+  function verifiedBadge() {
+    return '<svg viewBox="0 0 24 24" class="verified" aria-label="已认证">' + U.ICONS.verified + '</svg>';
+  }
+
+  function postHTML(p, opt) {
+    opt = opt || {};
+    const mine = state.user && p.author && p.author.handle === state.user.handle;
+    return '<article class="post' + (opt.reply ? ' reply' : '') + '" data-post="' + U.esc(p.id) + '">' +
+      U.avatar({ name: p.author.name, handle: p.author.handle, avatar: p.author.avatar }) +
+      '<div class="post-main">' +
+        '<div class="post-head">' +
+          '<span class="post-name">' + U.esc(p.author.name) + (p.author.verified ? verifiedBadge() : '') + '</span>' +
+          '<span class="post-meta">@' + U.esc(p.author.handle) + '<span class="dot"></span>' + U.timeAgo(p.createdAt) + '</span>' +
+          '<button class="icon-btn" style="margin-left:auto;width:28px;height:28px" data-act="more" data-id="' + U.esc(p.id) + '">' + U.icon('more') + '</button>' +
+        '</div>' +
+        (p.content ? '<div class="post-body">' + U.richText(p.content) + '</div>' : '') +
+        (p.image ? '<div class="post-media"><img src="' + U.esc(p.image) + '" alt="配图" loading="lazy"></div>' : '') +
+        '<div class="post-actions">' +
+          '<div class="act act--reply" data-act="reply" data-id="' + U.esc(p.id) + '">' +
+            '<span class="act-ico">' + U.icon('reply') + '</span><span class="act-num">' + (p.replies ? U.num(p.replies) : '') + '</span></div>' +
+          '<div class="act act--repost' + (p.reposted ? ' is-on' : '') + '" data-act="repost" data-id="' + U.esc(p.id) + '">' +
+            '<span class="act-ico">' + U.icon('repost') + '</span><span class="act-num">' + (p.reposts ? U.num(p.reposts) : '') + '</span></div>' +
+          '<div class="act act--like' + (p.liked ? ' is-on' : '') + '" data-act="like" data-id="' + U.esc(p.id) + '">' +
+            '<span class="act-ico">' + U.icon(p.liked ? 'likeFill' : 'like') + '</span><span class="act-num">' + (p.likes ? U.num(p.likes) : '') + '</span></div>' +
+          '<div class="act act--share" data-act="views" data-id="' + U.esc(p.id) + '">' +
+            '<span class="act-ico">' + U.icon('view') + '</span><span class="act-num">' + (p.views ? U.num(p.views) : '') + '</span></div>' +
+          '<div class="act act--end' + (p.bookmarked ? ' is-bookmarked' : '') + '" data-act="bookmark" data-id="' + U.esc(p.id) + '">' +
+            '<span class="act-ico">' + U.icon(p.bookmarked ? 'bookmarkFill' : 'bookmark') + '</span></div>' +
+          '<div class="act act--end" data-act="share" data-id="' + U.esc(p.id) + '">' +
+            '<span class="act-ico">' + U.icon('share') + '</span></div>' +
+        '</div>' +
+      '</div></article>';
+  }
+
+  function composerHTML(opts) {
+    opts = opts || {};
+    const u = state.user || { name: '访客', handle: 'guest' };
+    return '<div class="composer" id="composer">' +
+      U.avatar({ name: u.name, handle: u.handle, avatar: u.avatar }) +
+      '<div class="composer-main">' +
+        '<textarea id="composerInput" rows="1" placeholder="' + (opts.placeholder || '有什么新鲜事？') + '" maxlength="' + (CFG.maxPostLength + 20) + '"></textarea>' +
+        '<div id="composerImage"></div>' +
+        '<div class="composer-tools">' +
+          '<button class="tool-btn" data-act="pick-image" title="添加图片链接">' + U.icon('image') + '</button>' +
+          '<button class="tool-btn" data-act="pick-poll" title="发起投票">' + U.icon('poll') + '</button>' +
+          '<button class="tool-btn" data-act="pick-emoji" title="插入表情">' + U.icon('emoji') + '</button>' +
+          '<button class="tool-btn" data-act="pick-schedule" title="定时发布">' + U.icon('schedule') + '</button>' +
+          '<div class="composer-right">' +
+            '<span class="progress-num" id="composerCount"></span>' +
+            '<span class="progress" id="composerProgress" style="--p:0%"></span>' +
+            '<button class="btn-primary" data-act="send" disabled>发布</button>' +
+          '</div>' +
+        '</div>' +
+      '</div></div>';
+  }
+
+  function sidePanelHTML() {
+    return '<div class="col-side"><div class="col-side-inner" id="sideInner">' +
+      '<div class="search-box"><label class="search">' + U.icon('search') +
+        '<input id="sideSearch" type="search" placeholder="搜索帖子或用户" autocomplete="off"></label></div>' +
+      '<div id="sideBody"><div class="panel"><div class="panel-row"><div class="pr-main"><div class="pr-title">正在加载推荐…</div></div></div></div></div>' +
+      '<div class="foot-links"><span>关于</span><span>帮助</span><span>条款</span><span>隐私</span><span>© ' + new Date().getFullYear() + ' ' + U.esc(CFG.siteName) + '</span></div>' +
+      '</div></div>';
+  }
+
+  function navItems() {
+    return [
+      { key: 'home', path: '/', label: '首页', icon: 'home' },
+      { key: 'explore', path: '/explore', label: '探索', icon: 'search' },
+      { key: 'notifications', path: '/notifications', label: '通知', icon: 'bellOutline', badge: state.unread },
+      { key: 'messages', path: '/messages', label: '私信', icon: 'mail' },
+      { key: 'bookmarks', path: '/bookmarks', label: '书签', icon: 'bookmark' },
+      { key: 'profile', path: state.user ? '/p/' + state.user.handle : '/settings', label: '个人资料', icon: 'user' }
+    ];
+  }
+
+  function sidebarHTML(active) {
+    const me = state.user;
+    const nav = navItems().map(function (it) {
+      const on = it.key === active;
+      return '<a class="nav-item' + (on ? ' is-active' : '') + '" href="' + it.path + '">' +
+        '<span class="nav-ico">' + U.icon(on && it.icon === 'home' ? 'homeFill' : it.icon) +
+        (it.badge ? '<span class="nav-dot">' + it.badge + '</span>' : '') + '</span>' +
+        '<span class="nav-label">' + it.label + '</span></a>';
+    }).join('');
+    return '<aside class="col-main">' +
+      '<a class="brand" href="/" aria-label="' + U.esc(CFG.siteName) + '"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDliZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzg1NmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0xNCAyNGMwLTUgNC05IDktOWgxOGM1IDAgOSA0IDkgOXY5YzAgNS00IDktOSA5aC05bC05IDd2LTdjLTUtMS05LTQuNS05LTl6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOTUiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzFkOWJmMCIvPgogIDxjaXJjbGUgY3g9IjMzIiBjeT0iMjguNSIgcj0iMi42IiBmaWxsPSIjMWQ5YmYwIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyOC41IiByPSIyLjYiIGZpbGw9IiMxZDliZjAiLz4KPC9zdmc+Cg==" alt=""><span class="brand-word">' + U.esc(CFG.siteName) + '</span></a>' +
+      '<nav class="nav">' + nav +
+        '<a class="nav-item" href="/settings"><span class="nav-ico">' + U.icon('more') + '</span><span class="nav-label">更多</span></a>' +
+      '</nav>' +
+      '<button class="compose-btn" data-act="open-composer"><span>发帖</span><span class="icon-plus">' + U.icon('plus') + '</span></button>' +
+      '<div class="me-card" data-act="me-menu">' +
+        U.avatar({ name: me ? me.name : '访客', handle: me ? me.handle : 'guest', avatar: me ? me.avatar : null }) +
+        '<div class="me-text"><div class="me-name">' + U.esc(me ? me.name : '未登录') + '</div>' +
+        '<div class="me-handle">@' + U.esc(me ? me.handle : 'guest') + '</div></div>' +
+        '<span class="me-more">' + U.icon('more') + '</span>' +
+      '</div>' +
+    '</aside>';
+  }
+
+  function mobileBar(active) {
+    const items = [
+      { key: 'home', path: '/', icon: 'home' },
+      { key: 'explore', path: '/explore', icon: 'search' },
+      { key: 'notifications', path: '/notifications', icon: 'bellOutline' },
+      { key: 'messages', path: '/messages', icon: 'mail' },
+      { key: 'profile', path: state.user ? '/p/' + state.user.handle : '/settings', icon: 'user' }
+    ];
+    return '<nav class="mobile-bar">' + items.map(function (it) {
+      return '<a class="mb' + (it.key === active ? ' is-active' : '') + '" href="' + it.path + '">' + U.icon(it.icon) + '</a>';
+    }).join('') + '</nav>';
+  }
+
+  /* ---------------- 登录页 ---------------- */
+  let authMode = 'login';
+
+  function renderAuth() {
+    const isLogin = authMode === 'login';
+    el.innerHTML = '<div class="auth-page">' +
+      '<div class="auth-hero"><div class="auth-hero-mark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDliZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzg1NmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0xNCAyNGMwLTUgNC05IDktOWgxOGM1IDAgOSA0IDkgOXY5YzAgNS00IDktOSA5aC05bC05IDd2LTdjLTUtMS05LTQuNS05LTl6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOTUiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzFkOWJmMCIvPgogIDxjaXJjbGUgY3g9IjMzIiBjeT0iMjguNSIgcj0iMi42IiBmaWxsPSIjMWQ5YmYwIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyOC41IiByPSIyLjYiIGZpbGw9IiMxZDliZjAiLz4KPC9zdmc+Cg==" alt="" style="width:150px;height:150px"></div></div>' +
+      '<div class="auth-form-col">' +
+        '<img class="auth-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDliZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzg1NmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0xNCAyNGMwLTUgNC05IDktOWgxOGM1IDAgOSA0IDkgOXY5YzAgNS00IDktOSA5aC05bC05IDd2LTdjLTUtMS05LTQuNS05LTl6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOTUiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzFkOWJmMCIvPgogIDxjaXJjbGUgY3g9IjMzIiBjeT0iMjguNSIgcj0iMi42IiBmaWxsPSIjMWQ5YmYwIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyOC41IiByPSIyLjYiIGZpbGw9IiMxZDliZjAiLz4KPC9zdmc+Cg==" alt="">' +
+        '<h1 class="auth-title">' + (isLogin ? '现在，看看大家在说什么。' : '加入' + U.esc(CFG.siteName) + '。') + '</h1>' +
+        '<p class="auth-sub">' + U.esc(CFG.siteTagline) + '</p>' +
+        (state.mode === 'demo' ? '<div class="demo-tip">当前是<b>本地演示模式</b>：数据只存在这台设备的浏览器里。接上 Cloudflare Worker 后会自动切换到真实账号体系。</div>' : '') +
+        '<form id="authForm" autocomplete="on">' +
+          (isLogin ? '' :
+            '<div class="field"><label>昵称</label><input name="name" type="text" placeholder="显示的名字" maxlength="20"></div>') +
+          '<div class="field"><label>用户名</label><input name="handle" type="text" placeholder="字母或数字，不含空格" maxlength="20" required><span class="hint">@</span></div>' +
+          '<div class="field"><label>密码</label><input name="password" type="password" placeholder="至少 6 位" minlength="6" required></div>' +
+          '<div class="auth-err" id="authErr"></div>' +
+          '<button class="auth-btn" type="submit" id="authSubmit">' + (isLogin ? '登录' : '创建账号') + '</button>' +
+        '</form>' +
+        '<button class="auth-btn alt" data-act="guest" style="margin-top:12px">先随便逛逛</button>' +
+        '<div class="auth-switch">' + (isLogin ? '还没有账号？<b data-act="to-register">注册一个</b>' : '已经有账号了？<b data-act="to-login">去登录</b>') + '</div>' +
+        '<div class="auth-legal">继续使用即表示你同意本站的使用条款与隐私说明。请勿发布违法或侵权内容。</div>' +
+      '</div></div>';
+  }
+
+  function bindAuth() {
+    const form = document.getElementById('authForm');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const handle = (fd.get('handle') || '').toString().trim().replace(/^@/, '');
+      const password = (fd.get('password') || '').toString();
+      const name = (fd.get('name') || '').toString().trim() || handle;
+      const err = document.getElementById('authErr');
+      const btn = document.getElementById('authSubmit');
+      err.textContent = '';
+      if (!/^[\w.-]{2,20}$/.test(handle)) { err.textContent = '用户名只能用字母、数字、下划线或点，2–20 位'; return; }
+      if (password.length < 6) { err.textContent = '密码至少 6 位'; return; }
+      btn.disabled = true; btn.textContent = '请稍候…';
+      try {
+        if (authMode === 'login') await Api.login(handle, password);
+        else await Api.register(handle, name, password);
+        state.user = Api.user; state.guest = false;
+        U.toast(authMode === 'login' ? '登录成功' : '账号已创建');
+        go('/');
+      } catch (e2) {
+        err.textContent = e2.message || '操作失败';
+        btn.disabled = false; btn.textContent = authMode === 'login' ? '登录' : '创建账号';
+      }
+    });
+  }
+
+  /* ---------------- 外壳 ---------------- */
+  function shell(active, centerHTML, opts) {
+    opts = opts || {};
+    el.innerHTML = '<div class="app-shell"><div class="app-cols" id="appCols">' +
+      sidebarHTML(active) +
+      '<main class="col-feed" id="colFeed">' + centerHTML + '</main>' +
+      (opts.hideSide ? '' : sidePanelHTML()) +
+      '</div></div>' + (opts.hideMobile ? '' : mobileBar(active));
+    if (!opts.hideSide) hydrateSide();
+  }
+
+  function feedHeader(title, sub, back) {
+    return '<div class="feed-head"><div class="feed-head-row">' +
+      (back ? '<button class="back-btn" data-act="back">' + U.icon('back') + '</button>' : '') +
+      '<div><div class="feed-title-row">' + (back ? '' : '<img class="head-brand" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxZDliZjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzg1NmZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0xNCAyNGMwLTUgNC05IDktOWgxOGM1IDAgOSA0IDkgOXY5YzAgNS00IDktOSA5aC05bC05IDd2LTdjLTUtMS05LTQuNS05LTl6IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuOTUiLz4KICA8Y2lyY2xlIGN4PSIyNiIgY3k9IjI4LjUiIHI9IjIuNiIgZmlsbD0iIzFkOWJmMCIvPgogIDxjaXJjbGUgY3g9IjMzIiBjeT0iMjguNSIgcj0iMi42IiBmaWxsPSIjMWQ5YmYwIi8+CiAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyOC41IiByPSIyLjYiIGZpbGw9IiMxZDliZjAiLz4KPC9zdmc+Cg==" alt="">') +
+        '<div class="feed-title">' + U.esc(title) + '</div></div>' +
+        (sub ? '<div class="feed-sub">' + U.esc(sub) + '</div>' : '') + '</div>' +
+      '<div class="head-actions"><button class="icon-btn" data-act="open-settings">' + U.icon('sparkle') + '</button></div>' +
+      '</div></div>';
+  }
+
+  function loadingPosts(n) {
+    let s = '';
+    for (let i = 0; i < (n || 3); i++) {
+      s += '<div class="loading-row"><div class="l1"></div><div style="flex:1"><div class="l2"></div><div class="l3"></div></div></div>';
+    }
+    return s;
+  }
+
+  function emptyBox(title, sub) {
+    return '<div class="empty"><b>' + U.esc(title) + '</b><br>' + U.esc(sub || '') + '</div>';
+  }
+
+  /* ---------------- 右侧栏 ---------------- */
+  async function hydrateSide() {
+    const body = document.getElementById('sideBody');
+    if (!body) return;
+    try {
+      const t = await Api.trends();
+      const tags = (t.tags || []).map(function (g, i) {
+        return '<div class="panel-row" data-act="trend" data-q="' + U.esc(g.title.replace(/^#/, '')) + '">' +
+          '<div class="pr-main"><div class="pr-label">' + U.esc(g.label) + '</div>' +
+          '<div class="pr-title">' + U.esc(g.title) + '</div>' +
+          '<div class="pr-count">' + U.esc(g.count || '') + '</div></div>' +
+          '<button class="icon-btn" data-act="trend-more">' + U.icon('more') + '</button></div>';
+      }).join('');
+      const users = (t.users || []).map(function (u) {
+        return '<div class="user-row"><a href="/p/' + U.esc(u.handle) + '">' + U.avatar(u, 'sm') + '</a>' +
+          '<div class="ur-main"><div class="ur-name">' + U.esc(u.name) + (u.verified ? verifiedBadge() : '') + '</div>' +
+          '<div class="ur-handle">@' + U.esc(u.handle) + '</div></div>' +
+          '<button class="follow-btn" data-act="follow" data-handle="' + U.esc(u.handle) + '">关注</button></div>';
+      }).join('');
+      body.innerHTML =
+        '<div class="panel"><div class="panel-title">升级会员</div>' +
+        '<div style="padding:0 16px 14px;color:var(--text-2);font-size:14px;line-height:1.5">解锁更长的帖子、编辑功能与更清晰的数据面板。</div>' +
+        '<div style="padding:0 16px 16px"><button class="btn-primary" data-act="premium">了解详情</button></div></div>' +
+        '<div class="panel"><div class="panel-title">正在发生</div>' + (tags || '<div class="panel-row"><div class="pr-main"><div class="pr-title">暂时没有热门话题</div></div></div>') +
+        '<a class="panel-more" href="/explore">查看全部</a></div>' +
+        '<div class="panel"><div class="panel-title">推荐关注</div>' + (users || '<div class="panel-row"><div class="pr-main"><div class="pr-title">暂无推荐</div></div></div>') +
+        '<a class="panel-more" href="/explore">查看更多</a></div>';
+    } catch (e) {
+      body.innerHTML = '<div class="panel"><div class="panel-row"><div class="pr-main"><div class="pr-title">推荐加载失败</div><div class="pr-count">稍后再试</div></div></div></div>';
+    }
+    const search = document.getElementById('sideSearch');
+    if (search) {
+      search.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          const q = search.value.trim();
+          if (q) go('/search?q=' + encodeURIComponent(q));
+        }
+      });
+    }
+  }
+
+  /* ---------------- 首页 ---------------- */
+  let homeTab = 'for-you';
+
+  async function renderHome() {
+    const t = new URLSearchParams(location.search).get('tab');
+    if (t === 'following' || t === 'for-you') homeTab = t;
+    shell('home', feedHeader('首页', null, false) +
+      '<div class="tabs"><a class="tab' + (homeTab === 'for-you' ? ' is-active' : '') + '" href="/?tab=for-you" data-tab="for-you">推荐</a>' +
+      '<a class="tab' + (homeTab === 'following' ? ' is-active' : '') + '" href="/?tab=following" data-tab="following">关注</a></div>' +
+      composerHTML() +
+      '<div id="feedList">' + loadingPosts(3) + '</div>');
+    bindComposer();
+    await loadFeed();
+    startSync();
+  }
+
+  async function loadFeed(silent) {
+    const list = document.getElementById('feedList');
+    if (!list) return;
+    try {
+      const r = await Api.feed(homeTab);
+      const posts = r.posts || [];
+      list.innerHTML = posts.length ? posts.map(function (p) { return postHTML(p); }).join('') : emptyBox(homeTab === 'following' ? '还没有关注的人发帖' : '还没有内容', homeTab === 'following' ? '去探索页找几个人关注吧。' : '发第一条帖子试试。');
+    } catch (e) {
+      if (!silent) list.innerHTML = emptyBox('加载失败', e.message || '请稍后重试');
+    }
+  }
+
+  let syncTimer = null;
+  function startSync() {
+    stopSync();
+    if (!CFG.syncInterval) return;
+    syncTimer = setInterval(function () {
+      if (document.hidden) return;
+      if (route().path === '/' || route().path === '/explore') refreshVisible();
+    }, CFG.syncInterval);
+  }
+  function stopSync() { if (syncTimer) { clearInterval(syncTimer); syncTimer = null; } }
+
+  async function refreshVisible() {
+    const list = document.getElementById('feedList');
+    if (!list) return;
+    try {
+      const r = await Api.feed(homeTab);
+      const posts = r.posts || [];
+      const sig = JSON.stringify(posts.map(function (p) { return p.id + p.likes + p.reposts + p.replies; }));
+      if (list.__sig === sig) return;
+      list.__sig = sig;
+      list.innerHTML = posts.length ? posts.map(function (p) { return postHTML(p); }).join('') : list.innerHTML;
+    } catch (e) {}
+  }
+
+  /* ---------------- 发帖框 ---------------- */
+  let composerImage = null;
+  let composerParent = null;
+
+  function bindComposer() {
+    composerParent = null;
+    const input = document.getElementById('composerInput');
+    const btn = document.querySelector('#composer .btn-primary');
+    if (!input || !btn) return;
+    composerImage = null;
+    function update() {
+      const len = input.value.length;
+      btn.disabled = len === 0 || len > CFG.maxPostLength;
+      const pct = Math.min(100, Math.round(len / CFG.maxPostLength * 100));
+      const prog = document.getElementById('composerProgress');
+      const count = document.getElementById('composerCount');
+      if (prog) {
+        prog.style.setProperty('--p', pct + '%');
+        prog.classList.toggle('warn', len > CFG.maxPostLength * 0.8 && len <= CFG.maxPostLength);
+        prog.classList.toggle('danger', len > CFG.maxPostLength);
+      }
+      if (count) count.textContent = len > CFG.maxPostLength - 20 ? String(CFG.maxPostLength - len) : '';
+      if (prog) prog.style.display = len ? 'block' : 'none';
+      input.style.height = 'auto';
+      input.style.height = Math.min(320, input.scrollHeight) + 'px';
+    }
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') send();
+    });
+    btn.addEventListener('click', send);
+    update();
+  }
+
+  async function send() {
+    const input = document.getElementById('composerInput');
+    if (!input) return;
+    const content = input.value.trim();
+    if (!content) return;
+    if (!state.user) { U.toast('请先登录再发帖'); authMode = 'login'; renderAuth(); bindAuth(); return; }
+    const btn = document.querySelector('#composer .btn-primary');
+    if (btn) btn.disabled = true;
+    try {
+      await Api.createPost(content, composerImage, composerParent);
+      input.value = '';
+      composerImage = null;
+      const imgBox = document.getElementById('composerImage');
+      if (imgBox) imgBox.innerHTML = '';
+      U.toast('已发布');
+      await loadFeed();
+    } catch (e) {
+      U.toast(e.message || '发布失败');
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  /* ---------------- 帖子详情 ---------------- */
+  async function renderPost(id) {
+    shell('home', feedHeader('帖子', null, true) + '<div id="postWrap">' + loadingPosts(2) + '</div>', {});
+    try {
+      const r = await Api.post(id);
+      const p = r.post;
+      const replies = r.replies || [];
+      document.getElementById('postWrap').innerHTML =
+        postHTML(p) +
+        '<div style="padding:12px 16px;border-bottom:1px solid var(--border)">' +
+        '<div class="post-meta" style="font-size:13px">' + U.fullTime(p.createdAt) + ' · ' + U.num(p.views || 0) + ' 次浏览</div>' +
+        '<div style="display:flex;gap:20px;margin-top:12px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">' +
+          '<div style="font-size:14px;color:var(--text-2)"><b style="color:var(--text);font-size:16px">' + U.num(p.reposts) + '</b> 转发</div>' +
+          '<div style="font-size:14px;color:var(--text-2)"><b style="color:var(--text);font-size:16px">' + U.num(p.likes) + '</b> 喜欢</div>' +
+          '<div style="font-size:14px;color:var(--text-2)"><b style="color:var(--text);font-size:16px">' + U.num(p.replies) + '</b> 回复</div>' +
+        '</div></div>' +
+        composerHTML({ placeholder: '写下你的回复' }) +
+        '<div id="replyList">' + (replies.length ? replies.map(function (rp) { return postHTML(rp, { reply: true }); }).join('') : emptyBox('还没有回复', '成为第一个回复的人。')) + '</div>';
+      bindComposer();
+      composerParent = id;
+    } catch (e) {
+      document.getElementById('postWrap').innerHTML = emptyBox('帖子不存在', e.message || '');
+    }
+  }
+
+  /* ---------------- 探索 ---------------- */
+  async function renderExplore() {
+    shell('explore', feedHeader('探索', null, false) +
+      '<div style="padding:12px 16px 4px"><label class="search" style="height:44px">' + U.icon('search') +
+        '<input id="exploreSearch" type="search" placeholder="搜索帖子、用户或话题" autocomplete="off"></label></div>' +
+      '<div id="exploreWrap">' + loadingPosts(3) + '</div>', { hideSide: true });
+    const input = document.getElementById('exploreSearch');
+    if (input) {
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && input.value.trim()) go('/search?q=' + encodeURIComponent(input.value.trim()));
+      });
+    }
+    try {
+      const t = await Api.trends();
+      const r = await Api.feed('for-you');
+      const posts = r.posts || [];
+      const tags = (t.tags || []).map(function (g) {
+        return '<div class="panel-row" data-act="trend" data-q="' + U.esc(g.title.replace(/^#/, '')) + '">' +
+          '<div class="pr-main"><div class="pr-label">' + U.esc(g.label) + '</div>' +
+          '<div class="pr-title">' + U.esc(g.title) + '</div>' +
+          '<div class="pr-count">' + U.esc(g.count || '') + '</div></div></div>';
+      }).join('');
+      const users = (t.users || []).map(function (u) {
+        return '<div class="user-row"><a href="/p/' + U.esc(u.handle) + '">' + U.avatar(u, 'sm') + '</a>' +
+          '<div class="ur-main"><div class="ur-name">' + U.esc(u.name) + (u.verified ? verifiedBadge() : '') + '</div>' +
+          '<div class="ur-handle">@' + U.esc(u.handle) + '</div></div>' +
+          '<button class="follow-btn" data-act="follow" data-handle="' + U.esc(u.handle) + '">关注</button></div>';
+      }).join('');
+      document.getElementById('exploreWrap').innerHTML =
+        '<div class="panel" style="margin:8px 16px 12px"><div class="panel-title">正在发生</div>' +
+          (tags || '<div class="panel-row"><div class="pr-main"><div class="pr-title">暂时没有热门话题</div></div></div>') + '</div>' +
+        '<div class="panel" style="margin:0 16px 12px"><div class="panel-title">推荐关注</div>' +
+          (users || '<div class="panel-row"><div class="pr-main"><div class="pr-title">暂无推荐</div></div></div>') + '</div>' +
+        '<div style="padding:8px 16px 4px;color:var(--text-2);font-size:13px;border-top:1px solid var(--border)">大家都在说</div>' +
+        '<div id="feedList">' + (posts.length ? posts.map(function (p) { return postHTML(p); }).join('') : emptyBox('这里还没有内容', '')) + '</div>';
+    } catch (e) {
+      document.getElementById('exploreWrap').innerHTML = emptyBox('加载失败', e.message || '');
+    }
+  }
+
+  /* ---------------- 通知 ---------------- */
+  const NOTICE_ICON = { like: 'like', repost: 'repost', follow: 'user', reply: 'reply' };
+  async function renderNotifications() {
+    shell('notifications', feedHeader('通知', null, false) + '<div id="noticeList">' + loadingPosts(3) + '</div>');
+    try {
+      const r = await Api.notifications();
+      const items = r.items || [];
+      document.getElementById('noticeList').innerHTML = items.length ? items.map(function (n) {
+        return '<div class="notice"><div class="notice-ico ' + U.esc(n.type) + '">' + U.icon(NOTICE_ICON[n.type] || 'bell') + '</div>' +
+          '<div class="notice-body"><b>@' + U.esc(n.from) + '</b> ' + U.esc(n.text) +
+          '<div class="notice-text">' + U.timeAgo(n.createdAt) + '</div></div></div>';
+      }).join('') : emptyBox('还没有通知', '有人喜欢你、关注你或回复你时，会出现在这里。');
+      state.unread = 0;
+    } catch (e) {
+      document.getElementById('noticeList').innerHTML = emptyBox('加载失败', e.message || '');
+    }
+  }
+
+  /* ---------------- 书签 ---------------- */
+  async function renderBookmarks() {
+    shell('bookmarks', feedHeader('书签', null, false) + '<div id="feedList">' + loadingPosts(2) + '</div>');
+    try {
+      const r = await Api.bookmarks();
+      const posts = r.posts || [];
+      document.getElementById('feedList').innerHTML = posts.length ? posts.map(function (p) { return postHTML(p); }).join('') : emptyBox('书签是空的', '在帖子上点书签图标，稍后回来读。');
+    } catch (e) {
+      document.getElementById('feedList').innerHTML = emptyBox('加载失败', e.message || '');
+    }
+  }
+
+  /* ---------------- 私信 ---------------- */
+  async function renderMessages() {
+    shell('messages', feedHeader('私信', null, false) + '<div id="dmList">' + loadingPosts(3) + '</div>');
+    try {
+      const r = await Api.conversations();
+      const items = r.items || [];
+      document.getElementById('dmList').innerHTML = items.length ? items.map(function (c) {
+        return '<div class="dm-list-item" data-act="open-dm" data-handle="' + U.esc(c.handle) + '">' +
+          U.avatar(c, '') +
+          '<div style="min-width:0;flex:1"><div class="dm-name">' + U.esc(c.name) + (c.verified ? verifiedBadge() : '') + ' <span style="color:var(--text-2);font-weight:400">@' + U.esc(c.handle) + '</span></div>' +
+          '<div class="dm-preview">' + U.esc(c.text) + '</div></div>' +
+          '<div class="dm-time">' + U.timeAgo(c.createdAt) + '</div></div>';
+      }).join('') : emptyBox('还没有私信', '在个人主页上点“私信”开始聊。');
+    } catch (e) {
+      document.getElementById('dmList').innerHTML = emptyBox('加载失败', e.message || '');
+    }
+  }
+
+  async function renderThread(handle) {
+    shell('messages', feedHeader('@' + handle, null, true) + '<div id="threadWrap" class="dm-thread">' + loadingPosts(2) + '</div>', { hideSide: false });
+    try {
+      const r = await Api.dm(handle);
+      const msgs = r.messages || [];
+      document.getElementById('threadWrap').innerHTML =
+        '<div class="dm-messages" id="dmMessages">' +
+        (msgs.length ? msgs.map(function (m) {
+          const mine = m.from === 'me' || (state.user && m.from === state.user.handle);
+          return '<div class="bubble' + (mine ? ' mine' : '') + '">' + U.esc(m.text) + '<div class="bubble-time">' + U.timeAgo(m.createdAt) + '</div></div>';
+        }).join('') : '<div class="empty">还没有消息，先说点什么。</div>') +
+        '</div>' +
+        '<div class="dm-compose"><input id="dmInput" placeholder="发一条消息…"><button class="btn-primary" data-act="send-dm" data-handle="' + U.esc(handle) + '">发送</button></div>';
+      const input = document.getElementById('dmInput');
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') document.querySelector('[data-act="send-dm"]').click();
+      });
+      input.focus();
+    } catch (e) {
+      document.getElementById('threadWrap').innerHTML = emptyBox('会话加载失败', e.message || '');
+    }
+  }
+
+  /* ---------------- 个人主页 ---------------- */
+  async function renderProfile(handle) {
+    shell('profile', feedHeader('@' + handle, null, true) + '<div id="profileWrap">' + loadingPosts(3) + '</div>');
+    try {
+      const r = await Api.profile(handle);
+      const u = r.user;
+      const posts = r.posts || [];
+      document.getElementById('profileWrap').innerHTML =
+        '<div class="profile-hero"><div class="profile-cover"></div>' +
+        '<div class="profile-info">' +
+          '<div class="profile-avatar">' + (u.avatar ? '<img src="' + U.esc(u.avatar) + '" alt="">' : '<span class="avatar-text" style="background:linear-gradient(135deg,var(--accent),var(--purple));font-size:28px">' + U.esc((u.name || '匿')[0]) + '</span>') + '</div>' +
+          '<div class="profile-actions-row">' +
+            (u.isMe ? '<button class="btn-ghost" data-act="open-settings">编辑资料</button>' :
+              '<button class="btn-ghost" data-act="open-dm" data-handle="' + U.esc(u.handle) + '">私信</button>' +
+              '<button class="follow-btn' + (u.isFollowing ? ' is-following' : '') + '" data-act="follow" data-handle="' + U.esc(u.handle) + '">' + (u.isFollowing ? '已关注' : '关注') + '</button>') +
+          '</div>' +
+          '<div class="profile-name">' + U.esc(u.name) + (u.verified ? verifiedBadge() : '') + '</div>' +
+          '<div class="profile-handle">@' + U.esc(u.handle) + '</div>' +
+          (u.bio ? '<div class="profile-bio">' + U.richText(u.bio) + '</div>' : '') +
+          '<div class="profile-meta">' +
+            (u.location ? '<span class="pm">' + U.icon('location') + U.esc(u.location) + '</span>' : '') +
+            (u.link ? '<span class="pm">' + U.icon('link') + '<a href="https://' + U.esc(u.link.replace(/^https?:\/\//, '')) + '" target="_blank" rel="noopener">' + U.esc(u.link) + '</a></span>' : '') +
+            '<span class="pm">' + U.icon('schedule') + '加入于 ' + U.fullTime(u.createdAt).split(' ')[0] + '</span>' +
+          '</div>' +
+          '<div class="profile-stats">' +
+            '<span><b>' + U.num(u.following || 0) + '</b> 正在关注</span>' +
+            '<span><b>' + U.num(u.followers || 0) + '</b> 关注者</span>' +
+          '</div>' +
+        '</div></div>' +
+        '<div class="tabs"><span class="tab is-active">帖子</span><span class="tab">回复</span><span class="tab">媒体</span><span class="tab">喜欢</span></div>' +
+        '<div id="feedList">' + (posts.length ? posts.map(function (p) { return postHTML(p); }).join('') : emptyBox('还没有发过帖子', '')) + '</div>';
+    } catch (e) {
+      document.getElementById('profileWrap').innerHTML = emptyBox('用户不存在', e.message || '');
+    }
+  }
+
+  /* ---------------- 搜索 ---------------- */
+  async function renderSearch(q) {
+    shell('explore', feedHeader('搜索结果', q ? '“' + q + '”' : '输入关键词', true) +
+      '<div class="search-tabs"><span class="tab is-active">全部</span><span class="tab">用户</span><span class="tab">帖子</span><span class="tab">媒体</span></div>' +
+      '<div id="searchWrap">' + loadingPosts(2) + '</div>');
+    try {
+      const r = await Api.search(q);
+      const users = r.users || [];
+      const posts = r.posts || [];
+      document.getElementById('searchWrap').innerHTML =
+        (users.length ? '<div class="panel" style="margin:0;border-radius:0;background:transparent">' + users.map(function (u) {
+          return '<div class="user-row"><a href="/p/' + U.esc(u.handle) + '">' + U.avatar(u, 'sm') + '</a>' +
+            '<div class="ur-main"><div class="ur-name">' + U.esc(u.name) + (u.verified ? verifiedBadge() : '') + '</div>' +
+            '<div class="ur-handle">@' + U.esc(u.handle) + '</div></div>' +
+            '<button class="follow-btn" data-act="follow" data-handle="' + U.esc(u.handle) + '">关注</button></div>';
+        }).join('') + '</div>' : '') +
+        (posts.length ? posts.map(function (p) { return postHTML(p); }).join('') : (users.length ? '' : emptyBox('没有找到相关内容', '换个关键词试试。')));
+    } catch (e) {
+      document.getElementById('searchWrap').innerHTML = emptyBox('搜索失败', e.message || '');
+    }
+  }
+
+  /* ---------------- 设置 ---------------- */
+  function renderSettings() {
+    const me = state.user;
+    const themes = [['dark', '深色'], ['dim', '暗蓝'], ['light', '浅色']];
+    const accents = ['#1d9bf0', '#7856ff', '#f91880', '#00ba7c', '#ff7a00', '#ffd400'];
+    shell('settings', feedHeader('设置', null, true) +
+      '<div id="settingsWrap">' +
+        '<div class="set-block"><h3>外观</h3>' +
+          '<div class="set-row"><div><div class="sr-label">主题</div><div class="sr-desc">跟随你的环境光选择</div></div></div>' +
+          '<div class="theme-swatches">' + themes.map(function (t) {
+            return '<button class="swatch ' + t[0] + (state.theme === t[0] ? ' is-on' : '') + '" data-act="theme" data-v="' + t[0] + '">' + t[1] + '</button>';
+          }).join('') + '</div>' +
+          '<div class="set-row" style="margin-top:16px"><div><div class="sr-label">主色</div><div class="sr-desc">按钮、链接和强调色</div></div></div>' +
+          '<div class="accent-row">' + accents.map(function (c) {
+            return '<button class="accent-dot' + (state.accent.toLowerCase() === c ? ' is-on' : '') + '" data-act="accent" data-v="' + c + '" style="background:' + c + '"></button>';
+          }).join('') + '</div>' +
+        '</div>' +
+        '<div class="set-block"><h3>账号</h3>' +
+          (me ? '<div class="set-row"><div><div class="sr-label">' + U.esc(me.name) + '</div><div class="sr-desc">@' + U.esc(me.handle) + '</div></div>' +
+            '<div style="display:flex;gap:8px"><button class="btn-ghost" data-act="edit-profile">编辑资料</button>' +
+            '<a class="btn-ghost" href="/p/' + U.esc(me.handle) + '">查看主页</a></div></div>' : '') +
+          '<div class="set-row"><div><div class="sr-label">数据来源</div><div class="sr-desc">' + (state.mode === 'demo' ? '本机演示数据' : 'Cloudflare Worker + D1') + '</div></div>' +
+          (state.mode === 'demo' ? '<button class="btn-ghost" data-act="reset-demo">重置演示数据</button>' : '') + '</div>' +
+          '<div class="set-row"><div><div class="sr-label">登录状态</div><div class="sr-desc">' + (me ? '已登录' : '未登录') + '</div></div>' +
+          (me ? '<button class="btn-ghost" data-act="logout" style="border-color:#f4212e;color:#f4212e">退出登录</button>' : '<button class="btn-ghost" data-act="to-login">去登录</button>') + '</div>' +
+        '</div>' +
+        '<div class="set-block"><h3>关于</h3>' +
+          '<div class="set-row"><div><div class="sr-label">' + U.esc(CFG.siteName) + '</div><div class="sr-desc">' + U.esc(CFG.siteTagline) + '</div></div></div>' +
+          '<div class="sr-desc" style="margin-top:8px">这是一个自建社交站点：前端静态托管在 Cloudflare Pages，接口跑在 Cloudflare Workers，数据存在 D1。</div>' +
+        '</div>' +
+      '</div>');
+  }
+
+
+  /* ---------------- 编辑资料 ---------------- */
+  function openProfileEditor() {
+    const me = state.user;
+    if (!me) { authMode = 'login'; renderAuth(); bindAuth(); return; }
+    const mask = document.createElement('div');
+    mask.className = 'modal-mask';
+    mask.innerHTML = '<div class="modal"><div class="modal-head"><span class="modal-title">编辑资料</span>' +
+      '<button class="modal-close" data-act="close-modal">' + U.icon('close') + '</button></div>' +
+      '<div class="modal-body">' +
+        '<div class="field"><label>昵称</label><input id="epName" type="text" maxlength="20" value="' + U.esc(me.name) + '"></div>' +
+        '<div class="field"><label>头像链接</label><input id="epAvatar" type="text" placeholder="https:// 开头的图片地址" value="' + U.esc(me.avatar || '') + '"></div>' +
+        '<div class="field"><label>简介</label><input id="epBio" type="text" maxlength="160" value="' + U.esc(me.bio || '') + '"></div>' +
+        '<div class="field"><label>所在地</label><input id="epLocation" type="text" maxlength="40" value="' + U.esc(me.location || '') + '"></div>' +
+        '<div class="field"><label>网站</label><input id="epLink" type="text" maxlength="100" placeholder="example.com" value="' + U.esc(me.link || '') + '"></div>' +
+        '<div class="auth-err" id="epErr"></div>' +
+        '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px">' +
+          '<button class="btn-ghost" data-act="close-modal">取消</button>' +
+          '<button class="btn-primary" id="epSave">保存</button></div>' +
+      '</div></div>';
+    document.body.appendChild(mask);
+    document.body.classList.add('is-modal');
+    function close() { mask.remove(); document.body.classList.remove('is-modal'); }
+    mask.addEventListener('click', function (e) {
+      if (e.target === mask || e.target.closest('[data-act="close-modal"]')) close();
+    });
+    document.getElementById('epSave').addEventListener('click', async function () {
+      const btn = this;
+      const err = document.getElementById('epErr');
+      const patch = {
+        name: document.getElementById('epName').value.trim(),
+        avatar: document.getElementById('epAvatar').value.trim() || null,
+        bio: document.getElementById('epBio').value.trim(),
+        location: document.getElementById('epLocation').value.trim(),
+        link: document.getElementById('epLink').value.trim()
+      };
+      if (!patch.name) { err.textContent = '昵称不能为空'; return; }
+      btn.disabled = true; btn.textContent = '保存中…';
+      try {
+        const r = await Api.updateProfile(patch);
+        state.user = Object.assign({}, state.user, r.user || patch);
+        if (state.mode === 'demo') Api.user = Object.assign({}, Api.user, r.user || patch);
+        U.toast('资料已更新');
+        close();
+        if (route().parts[0] === 'p') renderProfile(state.user.handle);
+        else renderSettings();
+      } catch (e2) {
+        err.textContent = e2.message || '保存失败';
+        btn.disabled = false; btn.textContent = '保存';
+      }
+    });
+    const first = document.getElementById('epName');
+    if (first) first.focus();
+  }
+
+  /* ---------------- 全局点击 ---------------- */
+  document.addEventListener('click', async function (e) {
+    const t = e.target.closest('[data-act]');
+    const postEl = e.target.closest('.post');
+    if (!t && postEl && !e.target.closest('[data-act]') && !e.target.closest('a')) {
+      go('/post/' + postEl.dataset.post);
+      return;
+    }
+    if (!t) {
+      const link = e.target.closest('a[href]');
+      if (link && link.getAttribute('href').startsWith('/')) {
+        e.preventDefault();
+        go(link.getAttribute('href'));
+      }
+      const mention = e.target.closest('.mention');
+      if (mention) { e.preventDefault(); go('/p/' + mention.dataset.handle.replace(/^@/, '')); }
+      return;
+    }
+    const act = t.dataset.act;
+    if (act === 'back') { if (history.length > 1) history.back(); else go('/'); return; }
+    if (act === 'to-register') { authMode = 'register'; renderAuth(); bindAuth(); return; }
+    if (act === 'to-login') { authMode = 'login'; renderAuth(); bindAuth(); return; }
+    if (act === 'guest') { state.guest = true; localStorage.setItem('weiyu.guest','1'); go('/'); return; }
+    if (act === 'open-settings') { go('/settings'); return; }
+    if (act === 'edit-profile') { openProfileEditor(); return; }
+    if (act === 'open-composer') {
+      if (!state.user) { U.toast('登录后即可发帖'); authMode = 'login'; renderAuth(); bindAuth(); return; }
+      const input = document.getElementById('composerInput');
+      if (input) { input.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      return;
+    }
+    if (act === 'me-menu') {
+      if (!state.user) { authMode = 'login'; renderAuth(); bindAuth(); }
+      else go('/p/' + state.user.handle);
+      return;
+    }
+    if (act === 'theme') { state.theme = t.dataset.v; localStorage.setItem('weiyu.theme', state.theme); applyTheme(); renderSettings(); return; }
+    if (act === 'accent') { state.accent = t.dataset.v; localStorage.setItem('weiyu.accent', state.accent); applyTheme(); renderSettings(); return; }
+    if (act === 'logout') { Api.logout(); state.user = null; state.guest = true; localStorage.setItem('weiyu.guest','1'); U.toast('已退出'); go('/'); return; }
+    if (act === 'reset-demo') { localStorage.removeItem('weiyu.demo.v1'); U.toast('演示数据已重置'); go('/'); return; }
+    if (act === 'premium') { U.toast('会员功能还没接支付，这里先占个位'); return; }
+    if (act === 'pick-emoji') {
+      const input = document.getElementById('composerInput');
+      if (input) { input.value += '🙂'; input.dispatchEvent(new Event('input')); input.focus(); }
+      return;
+    }
+    if (act === 'pick-image') {
+      const url = window.prompt('输入图片链接（https:// 开头）');
+      if (url && /^https?:\/\//.test(url)) {
+        composerImage = url;
+        const box = document.getElementById('composerImage');
+        if (box) box.innerHTML = '<div class="composer-img"><img src="' + U.esc(url) + '" alt=""></div>';
+      }
+      return;
+    }
+    if (act === 'pick-poll' || act === 'pick-schedule') { U.toast('这个功能在接口里已预留，暂时没开放'); return; }
+    if (act === 'like' || act === 'repost' || act === 'bookmark') {
+      if (!state.user) { U.toast('登录后才能操作'); authMode = 'login'; renderAuth(); bindAuth(); return; }
+      const id = t.dataset.id;
+      try {
+        if (act === 'like') {
+          const r = await Api.like(id);
+          t.classList.toggle('is-on', r.liked);
+          const ico = t.querySelector('.act-ico');
+          if (ico) ico.innerHTML = U.icon(r.liked ? 'likeFill' : 'like');
+          const n = t.querySelector('.act-num');
+          if (n) n.textContent = r.liked ? U.num((parseInt((n.textContent || '0').replace(/[^\d]/g, ''), 10) || 0) + 1) : '';
+        } else if (act === 'repost') {
+          const r = await Api.repost(id);
+          t.classList.toggle('is-on', r.reposted);
+        } else {
+          const r = await Api.bookmark(id);
+          t.classList.toggle('is-bookmarked', r.bookmarked);
+          const ico = t.querySelector('.act-ico');
+          if (ico) ico.innerHTML = U.icon(r.bookmarked ? 'bookmarkFill' : 'bookmark');
+          U.toast(r.bookmarked ? '已加入书签' : '已移出书签');
+        }
+      } catch (err) { U.toast(err.message || '操作失败'); }
+      return;
+    }
+    if (act === 'reply') { go('/post/' + t.dataset.id); return; }
+    if (act === 'share') {
+      const url = location.origin + '/post/' + t.dataset.id;
+      try { await navigator.clipboard.writeText(url); U.toast('链接已复制'); }
+      catch (e2) { window.prompt('复制这个链接', url); }
+      return;
+    }
+    if (act === 'views') { go('/post/' + t.dataset.id); return; }
+    if (act === 'more') { U.toast('更多操作：举报、屏蔽、复制链接'); return; }
+    if (act === 'follow') {
+      if (!state.user) { U.toast('登录后才能关注'); authMode = 'login'; renderAuth(); bindAuth(); return; }
+      try {
+        const r = await Api.follow(t.dataset.handle);
+        t.textContent = r.following ? '已关注' : '关注';
+        t.classList.toggle('is-following', !!r.following);
+        U.toast(r.following ? '已关注' : '已取消关注');
+      } catch (err) { U.toast(err.message || '操作失败'); }
+      return;
+    }
+    if (act === 'open-dm') { go('/messages/' + t.dataset.handle); return; }
+    if (act === 'send-dm') {
+      const input = document.getElementById('dmInput');
+      const text = input ? input.value.trim() : '';
+      if (!text) return;
+      if (!state.user) { U.toast('登录后才能发私信'); return; }
+      try {
+        await Api.sendDm(t.dataset.handle, text);
+        input.value = '';
+        renderThread(t.dataset.handle);
+      } catch (err) { U.toast(err.message || '发送失败'); }
+      return;
+    }
+    if (act === 'trend' || act === 'trend-more') {
+      const q = t.dataset.q;
+      if (q) go('/search?q=' + encodeURIComponent(q));
+      return;
+    }
+  });
+
+  /* ---------------- 路由分发 ---------------- */
+  async function render() {
+    applyTheme();
+    const r = route();
+    const needAuthPage = !state.user && !state.guest && !state.savedGuest;
+
+    if (r.parts.length === 0) {
+      if (needAuthPage && !location.search.includes('guest=1')) { authMode = 'login'; renderAuth(); bindAuth(); return; }
+      const t = r.query.get('tab');
+      if (t) homeTab = t;
+      await renderHome();
+      return;
+    }
+
+    const p0 = r.parts[0];
+    if (p0 === 'explore') { await renderExplore(); return; }
+    if (p0 === 'notifications') { if (needAuthPage) { authMode = 'login'; renderAuth(); bindAuth(); return; } await renderNotifications(); return; }
+    if (p0 === 'messages') {
+      if (needAuthPage) { authMode = 'login'; renderAuth(); bindAuth(); return; }
+      if (r.parts[1]) await renderThread(r.parts[1]); else await renderMessages();
+      return;
+    }
+    if (p0 === 'bookmarks') { if (needAuthPage) { authMode = 'login'; renderAuth(); bindAuth(); return; } await renderBookmarks(); return; }
+    if (p0 === 'settings') { renderSettings(); return; }
+    if (p0 === 'post' && r.parts[1]) { await renderPost(r.parts[1]); return; }
+    if (p0 === 'p' && r.parts[1]) { await renderProfile(r.parts[1]); return; }
+    if (p0 === 'search') { await renderSearch(r.query.get('q') || ''); return; }
+    shell('home', feedHeader('找不到这个页面', null, true) + emptyBox('404', '这个地址不存在，回首页看看吧。'));
+  }
+
+  /* ---------------- 启动 ---------------- */
+  async function boot() {
+    applyTheme();
+    try { state.mode = await Api.boot(); } catch (e) { state.mode = 'demo'; }
+    if (Api.hasToken()) {
+      try { const r = await Api.me(); state.user = r.user; state.guest = false; localStorage.removeItem('weiyu.guest'); }
+      catch (e) { Api.logout(); }
+    }
+    try { const n = await Api.notifications(); state.unread = (n.items || []).length; } catch (e) {}
+    await render();
+  }
+
+  boot();
+})();
+
+</script>
+</body>
+</html>
